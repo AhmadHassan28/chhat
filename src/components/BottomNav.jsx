@@ -9,26 +9,34 @@ const ITEMS = [
 
 export default function BottomNav({ route }) {
   const { t } = useI18n()
+  const activeIndex = ITEMS.findIndex((i) => i.route === route)
   return (
     <nav
       aria-label={t('nav.label')}
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-navy/10 bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-20 px-3 pb-[max(env(safe-area-inset-bottom),10px)]"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+      <ul className="relative mx-auto grid max-w-md grid-cols-4 rounded-[26px] bg-ink p-1.5 shadow-[0_12px_30px_-10px_rgb(20_25_56/0.55)]">
+        {/* sliding sun pill behind the active tab */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1.5 left-1.5 w-[calc((100%-12px)/4)] rounded-[20px] bg-dhoop transition-[transform,opacity] duration-[380ms] ease-[var(--ease-spring)]"
+          style={{
+            transform: `translateX(${Math.max(activeIndex, 0) * 100}%)`,
+            opacity: activeIndex < 0 ? 0 : 1,
+          }}
+        />
         {ITEMS.map(({ route: r, key, icon: Icon }) => {
           const active = route === r
           return (
-            <li key={r}>
+            <li key={r} className="relative">
               <a
                 href={`#${r}`}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-bold transition ${
-                  active ? 'text-navy' : 'text-navy-soft'
+                className={`flex min-h-[54px] flex-col items-center justify-center gap-0.5 text-[0.72rem] font-bold transition-colors duration-[var(--dur-ui)] ease-[var(--ease-out)] active:scale-95 ${
+                  active ? 'text-ink' : 'text-paper/75 hover:text-paper'
                 }`}
               >
-                <span className={`rounded-full px-4 py-1 transition ${active ? 'bg-sun/40' : ''}`}>
-                  <Icon />
-                </span>
+                <Icon />
                 {t(key)}
               </a>
             </li>

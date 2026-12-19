@@ -241,16 +241,39 @@ tests/         drying.test.js deadline.test.js windows.test.js feedback.test.js
 
 ---
 
-## 7. Design system (Design = 20 points)
+## 7. Design system (Design = 20 points) — "Dhoop & Neel"
 
-- **Mood:** a sunny winter rooftop. Warm, playful, clean. Not a generic weather app.
-- **Colours:** background gradient sky `#DCEBFA` → cream `#FFF7E8`; primary navy text `#1E2A44`; sun accent `#F5B82E`; good `#2E9E6B`, mid `#E59A2C`, poor `#9AA3B2`, alert red `#D64545`.
-- **Type:** a rounded friendly sans for Latin (e.g. "Nunito" or system-ui fallback); self-host fonts so offline and share images work. Big numbers (score 64–80px).
-- **Motif:** inline SVG clothesline across the header with 3 small clothes that gently sway (CSS). Score ring fills on load.
-- **Cards:** 20px radius, soft shadow, generous padding; one idea per card.
-- **Icons:** simple inline SVGs (shirt, folded kameez, jeans, blanket, sun, fog, rain, window, wind/dupatta, pakora).
-- **Motion:** subtle, < 400 ms, respect `prefers-reduced-motion`.
-- **Accessibility:** contrast ≥ 4.5:1 for text, labels on inputs, focus states, tap targets ≥ 44px.
+> Refined after studying designade's Pakistani food-brand work (Cakes & Bakes,
+> Sugreve, Snap, Fuse, Yay). Their shared language: **one bold hero colour +
+> warm cream paper + one small pop accent**, chunky display type next to clean
+> body text, sticker/starburst shapes, playful Roman Urdu-English copy.
+> Tokens live in `src/index.css` (`@theme`). Use tokens, never raw hex in JSX.
+
+- **Mood:** a sunny winter rooftop. Warm, playful, bold, clean. Not a generic weather app.
+- **Colours:**
+  | Token | Hex | Use |
+  |---|---|---|
+  | `neel` | `#1D2FD0` | hero blue: primary buttons, wordmark, big moments (rooftop water tank / winter sky) |
+  | `neel-deep` | `#0E1A6B` | pressed state, shadow under blue buttons |
+  | `neel-soft` | `#E4E8FF` | tinted chips/tiles |
+  | `ink` / `ink-soft` | `#141938` / `#4B5170` | text (16:1 / 7:1 on cream) |
+  | `dhoop` / `dhoop-soft` | `#FFB81C` / `#FFE7A8` | sun accent, active nav pill, marker highlight |
+  | `cream` / `paper` | `#FFF4E2` / `#FFFBF3` | page / cards |
+  | `sky` | `#CFE2FF` | top of background gradient |
+  | `blush` | `#FFDCC9` | warm secondary surface |
+  | `sabz` (`sabz-ink`) | `#12A05E` (`#0A6E40`) | score good (fill / text) |
+  | `narangi` (`narangi-ink`) | `#F07D1A` (`#A24A00`) | score mid |
+  | `dhund` | `#A3AAC0` | score poor / fog |
+  | `mirch` (`mirch-ink`) | `#E2412B` (`#B12A17`) | alerts |
+  Status fills are not text colours: use the `*-ink` variant for text.
+- **Type:** Bricolage Grotesque Variable (display + body, weights 400–800, tight tracking on big headings) and **Shrikhand** for the "Chhat" wordmark only. Both self-hosted via @fontsource (latin subsets) so offline and share images work. Big numbers (score 64–80px) in Bricolage 800.
+- **Motif:** inline SVG clothesline in the header: kurta, jeans, dupatta swing like pendulums from their pegs with an occasional gust; sun rays turn slowly; clouds drift. Starburst sticker ("Pakistan mein pehli dafa") and yellow marker highlight on key words.
+- **Cards:** 24px radius, paper background, hairline border + soft shadow, generous padding; one idea per card. Icon tiles are 48px rounded squares in neel/dhoop/blush.
+- **Buttons:** pill, ≥52px tall, tactile: a solid offset shadow they sink into on press (`btn btn-primary`, `btn btn-ghost`).
+- **Bottom nav:** floating dark ink bar; a dhoop pill slides behind the active tab with a slight spring.
+- **Icons:** simple inline SVGs, 2–2.2px round strokes (shirt, kameez, jeans, blanket, sun, fog, rain, window, wind/dupatta, pakora).
+- **Motion:** tokens `--ease-out` (settle), `--ease-spring` (tiny overshoot), `--dur-fast` 160 ms, `--dur-ui` 280 ms, `--dur-enter` 380 ms. UI motion < 400 ms; only ambient loops (clothes, sun, clouds) are long and slow. Page content rises in with a 50 ms stagger. Animate only transform/opacity. Everything stops under `prefers-reduced-motion`.
+- **Accessibility:** contrast ≥ 4.5:1 for text, labels on inputs, visible dhoop focus ring, tap targets ≥ 44px.
 - **Empty/error states** are friendly and in persona voice; never raw errors.
 
 ---

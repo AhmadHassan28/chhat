@@ -4,9 +4,9 @@ import Placeholder from '../components/Placeholder.jsx'
 export default function Science() {
   const { t } = useI18n()
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-black text-navy">{t('page.science.title')}</h1>
+    <>
+      <h1 className="pt-2 text-[2rem] leading-tight font-extrabold tracking-tight">{t('page.science.title')}</h1>
       <Placeholder name="#science" />
-    </section>
+    </>
   )
 }

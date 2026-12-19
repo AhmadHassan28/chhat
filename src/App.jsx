@@ -17,7 +17,7 @@ function Shell() {
   return (
     <>
       <Header />
-      <main key={route} className="page-enter mx-auto max-w-md px-4 pt-2">
+      <main key={route} className="page-enter mx-auto max-w-md space-y-4 px-4 pt-2">
         <Page />
       </main>
       <Footer />
