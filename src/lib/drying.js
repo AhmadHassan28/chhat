@@ -245,11 +245,12 @@ export function dayLaundryReport(hours, dateISO, multipliers = {}, day = null) {
     }
   }
 
-  // Hour strip 07:00–19:00 and the day's "Kyun?" chips.
+  // Hour strip 07:00–19:00 (by start hour) and the day's "Kyun?" chips.
   const strip = today
     .filter((h) => {
+      // rows 08..20 = the hours that START at 07:00 … 19:00
       const hh = Number(h.time.slice(11, 13))
-      return hh >= 7 && hh <= 19
+      return hh >= 8 && hh <= 20
     })
     .map((h) => {
       const { rate, reasons } = hourlyDryingRate(h)

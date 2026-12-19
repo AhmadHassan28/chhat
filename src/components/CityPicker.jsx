@@ -4,12 +4,30 @@ import { CITIES } from '../lib/location.js'
 import { searchPlaces } from '../lib/api.js'
 import { useData } from '../state/DataContext.jsx'
 
+// First-visit nudge: compact, one line where possible.
+export function CityPrompt({ onOpen }) {
+  const { t } = useI18n()
+  const { hasChosen } = useData()
+  if (hasChosen) return null
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-2xl bg-neel py-2 pr-2 pl-4 text-sm text-paper">
+      <p className="font-semibold">{t('city.prompt')}</p>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="tap shrink-0 rounded-full bg-dhoop px-4 font-extrabold text-ink transition-transform active:translate-y-px"
+      >
+        {t('city.promptCta')}
+      </button>
+    </div>
+  )
+}
+
 // City picker: a location chip that opens a bottom sheet with
 // "Meri location", Open-Meteo search (Pakistan first) and 20 quick chips.
-export default function CityPicker() {
+export default function CityPicker({ open, setOpen }) {
   const { t } = useI18n()
-  const { location, hasChosen, forecast } = useData()
-  const [open, setOpen] = useState(false)
+  const { location, forecast } = useData()
   const name = forecast?.isDemo ? 'Lahore' : location.name
 
   return (
@@ -27,19 +45,6 @@ export default function CityPicker() {
         <span className="sr-only">— {t('city.change')}</span>
         <ChevronIcon />
       </button>
-
-      {!hasChosen && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-neel px-4 py-3 text-sm text-paper">
-          <p className="font-semibold">{t('city.prompt')}</p>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="tap shrink-0 rounded-full bg-dhoop px-4 font-extrabold text-ink active:translate-y-px"
-          >
-            {t('city.promptCta')}
-          </button>
-        </div>
-      )}
 
       {open && <CitySheet onClose={() => setOpen(false)} />}
     </>

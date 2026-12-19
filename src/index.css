@@ -225,3 +225,10 @@ dialog.sheet { overscroll-behavior: contain; }
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
+
+/* Score number pops in; hour bars grow from the baseline */
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.score-pop { animation: pop 420ms var(--ease-spring) both; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
+.bar { transform-origin: bottom; animation: grow 420ms var(--ease-out) both; transition: height 380ms var(--ease-out); }
+@utility grid-cols-13 { grid-template-columns: repeat(13, minmax(0, 1fr)); }

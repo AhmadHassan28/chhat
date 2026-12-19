@@ -3,7 +3,7 @@
 | Waqt | Prompts | Status |
 |---|---|---|
 | Sat 10 AM – 2 PM | 0 Setup, 1 Data layer + demo, 2 Drying engine + tests | 0 ✅ 1 ✅ 2 ✅ |
-| Sat 2 – 5 PM | 3 Aaj screen, 4 Personas | |
+| Sat 2 – 5 PM | 3 Aaj screen, 4 Personas | 3 ✅ |
 | Sat 5 – 8 PM | 5 Deadline planner, 6 Share | |
 | Sat 8 PM – 12 AM | 7 Hafta/Razai/Khidki/Dupatta/Dhoop/fun, 8 Pakistan map + deploy → **FEATURE FREEZE** | |
 | Sun 10 AM – 1 PM | 9 Landing + Science, 10 Feedback + accuracy | |
