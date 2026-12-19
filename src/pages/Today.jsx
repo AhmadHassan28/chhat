@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
+import Boundary from '../components/Boundary.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
 import ReminderButton from '../components/ReminderButton.jsx'
 import { useI18n } from '../lib/i18n.js'
@@ -123,6 +124,7 @@ function TodayContent({ r, which, nowStamp }) {
         <HourStrip strip={r.strip} nowStamp={which === 'aaj' ? nowStamp : null} />
       </section>
 
+      <Boundary>
       <Suspense fallback={<div className="card skeleton h-96" aria-hidden="true" />}>
         <ReplayScene
           hours={forecast.hours}
@@ -132,6 +134,7 @@ function TodayContent({ r, which, nowStamp }) {
           multipliers={fb.multipliers}
         />
       </Suspense>
+      </Boundary>
 
       {/* The smaller household decisions: quieter, no card chrome */}
       <KhidkiCard vent={extras.vent} date={r.date} />

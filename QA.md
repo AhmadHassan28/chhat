@@ -55,3 +55,7 @@ Tick each one. If something fails, note the phone + browser.
 - [ ] Check the 10 approximate city populations (marked `*`) against PBS Census 2023 if time
 - [ ] Banao dashboard: link + description from CLAUDE.md §13
 - [ ] Post the daily vlog clip
+
+## Automated feature tests
+
+`e2e/features.cjs` checks every feature in a real browser (37 tests). Run `BASE=http://localhost:4179 npm run e2e` against `vite preview`, then `node e2e/to-md.cjs` to refresh `TEST-REPORT.md`. Latest result: see TEST-REPORT.md.

@@ -7,7 +7,8 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "node e2e/features.cjs"
   },
   "keywords": [],
   "author": "",
