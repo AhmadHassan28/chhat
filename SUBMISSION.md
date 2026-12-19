@@ -31,6 +31,6 @@
 ## Last checklist
 
 - [ ] Phone tests in QA.md (section B)
-- [ ] Rooftop test rows in `src/data/rooftop-tests.json` → push (Vercel redeploys)
+- [ ] Rooftop test: if done, fill `actual` in `src/data/rooftop-tests.json` → push (the table switches from "test plan" to results by itself). If not done, it stays an honest "test plan" with estimates only.
 - [ ] Open the link once in incognito right before submitting
 - [ ] Submit on the Banao dashboard + post the vlog clip

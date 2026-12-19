@@ -634,7 +634,7 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
     await ctx.close()
   })
 
-  await test('S1', 'Science: formula, folds open, fabric table, rooftop table, 4 sources', async (log) => {
+  await test('S1', 'Science: formula, folds open, fabric table, rooftop plan/results, 4 sources', async (log) => {
     const { ctx, page } = await newCtx(B)
     await go(page, 'science', 1500)
     const folds = page.locator('details.fold')
@@ -646,9 +646,12 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
     const table = await page.locator('details.fold table tbody tr').count()
     expect(table === 4, 'fabric rows ' + table)
     const tests = await page.locator('section[aria-labelledby="tests-head"] tbody tr').count()
+    const state = await page.locator('section[aria-labelledby="tests-head"]').getAttribute('data-state')
+    const cols = await page.locator('section[aria-labelledby="tests-head"] thead th').count()
+    expect(state === 'results' ? cols === 5 : cols === 4, `rooftop ${state} with ${cols} columns`)
     const src = await page.locator('section[aria-labelledby="src-head"] a').count()
     expect(src === 4, 'sources ' + src)
-    log(`${n} folds open/close, ${table} fabric rows, rooftop table ${tests} rows (empty until the Sunday test), ${src} source links`)
+    log(`${n} folds open/close, ${table} fabric rows, rooftop table: ${state} (${tests} rows, ${cols} columns; no "actual" column until a real test), ${src} source links`)
     await ctx.close()
   })
 

@@ -51,7 +51,7 @@ Tick each one. If something fails, note the phone + browser.
 
 ## C. Before submitting
 
-- [ ] Fill `src/data/rooftop-tests.json` with the Sunday rooftop test (3 rows), push
+- [ ] Optional: fill `actual` in `src/data/rooftop-tests.json` after a real rooftop test, push (until then Science shows it as a test plan)
 - [ ] Check the 10 approximate city populations (marked `*`) against PBS Census 2023 if time
 - [ ] Banao dashboard: link + description from CLAUDE.md §13
 - [ ] Post the daily vlog clip

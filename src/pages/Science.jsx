@@ -127,22 +127,26 @@ export default function Science() {
 }
 
 // "Hum ne khud test kiya" — rows come from src/data/rooftop-tests.json.
+// Honesty: until a row has a real measured "actual" time, this is shown as a
+// test *plan* (app estimates only, no "actual" column). Once any actual is
+// filled in, it switches to the results table on its own.
 function RooftopTests() {
   const { t } = useI18n()
   const rows = tests.rows ?? []
-  const filled = rows.some((r) => r.actual)
+  const done = rows.some((r) => r.actual)
+  const k = done ? 'sci.tests' : 'sci.plan'
   const cell = (v) => (v ? v : '—')
   const fabric = (f) => (f ? t(`fabric.${f}`, {}) : '')
-  const cols = ['date', 'city', 'fabric', 'app', 'actual']
+  const cols = done ? ['date', 'city', 'fabric', 'app', 'actual'] : ['date', 'city', 'fabric', 'app']
   return (
-    <section className="card !px-3" aria-labelledby="tests-head">
-      <h2 id="tests-head" className="px-2 text-lg font-extrabold">{t('sci.tests.title')}</h2>
-      <p className="mt-1 px-2 text-sm leading-relaxed text-ink-soft">{t('sci.tests.body')}</p>
+    <section className="card !px-3" aria-labelledby="tests-head" data-state={done ? 'results' : 'plan'}>
+      <h2 id="tests-head" className="px-2 text-lg font-extrabold">{t(`${k}.title`)}</h2>
+      <p className="mt-1 px-2 text-sm leading-relaxed text-ink-soft">{t(`${k}.body`)}</p>
       <table className="mt-3 w-full table-fixed text-left text-xs">
         <thead className="text-ink-soft">
           <tr>
             {cols.map((c) => (
-              <th key={c} className="px-1.5 pb-1 font-bold first:pl-2">{t(`sci.tests.col.${c}`)}</th>
+              <th key={c} className="px-1.5 pb-1 font-bold first:pl-2">{t(c === 'app' && !done ? 'sci.plan.col.app' : `sci.tests.col.${c}`)}</th>
             ))}
           </tr>
         </thead>
@@ -153,12 +157,12 @@ function RooftopTests() {
               <td className="truncate px-1.5 py-2">{cell(r.city)}</td>
               <td className="px-1.5 py-2">{cell(fabric(r.fabric))}</td>
               <td className="px-1.5 py-2 font-bold">{cell(r.estimate)}</td>
-              <td className="px-1.5 py-2 font-bold text-neel">{cell(r.actual)}</td>
+              {done && <td className="px-1.5 py-2 font-bold text-neel">{cell(r.actual)}</td>}
             </tr>
           ))}
         </tbody>
       </table>
-      {!filled && <p className="mt-2 px-2 text-xs text-ink-soft">{t('sci.tests.empty')}</p>}
+      {!done && <p className="mt-2 px-2 text-xs leading-relaxed text-ink-soft">{t('sci.plan.how')}</p>}
     </section>
   )
 }
