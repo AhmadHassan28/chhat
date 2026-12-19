@@ -170,7 +170,7 @@ function PlanResult({ plan, item, label, say, t, date, persona }) {
 function Slot({ tone, lineKey, title, start, finish, t }) {
   return (
     <div className={`rounded-2xl px-3 py-2.5 ${tone === 'neel' ? 'bg-neel-soft' : 'bg-ink/[0.05]'}`}>
-      <p className="text-[0.7rem] font-extrabold tracking-wide text-ink-soft uppercase">{title}</p>
+      <p className="text-[0.8rem] font-extrabold text-ink-soft">{title}</p>
       <p className="font-extrabold">{t(lineKey, { start })}</p>
       <p className="text-sm font-semibold text-ink-soft">{t('planner.finishLine', { finish })}</p>
     </div>

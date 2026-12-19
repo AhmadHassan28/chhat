@@ -38,7 +38,7 @@ describe('share text', () => {
         '🌫️ Khidki: 1–2 baje kholo',
         '😋 Pakoray: aaj nahi',
         'Ammi kehti hain: abhi daal do!',
-        'chhat.vercel.app',
+        'chhat-kappa.vercel.app',
       ].join('\n'),
     )
   })

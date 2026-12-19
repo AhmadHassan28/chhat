@@ -10,12 +10,12 @@ export function CityPrompt({ onOpen }) {
   const { hasChosen } = useData()
   if (hasChosen) return null
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-neel py-2 pr-2 pl-4 text-sm text-paper">
-      <p className="font-semibold">{t('city.prompt')}</p>
+    <div className="flex items-center justify-between gap-3 rounded-2xl py-1 pr-1 pl-4 text-sm text-ink ring-1 ring-ink/10">
+      <p className="font-semibold text-ink-soft">{t('city.prompt')}</p>
       <button
         type="button"
         onClick={onOpen}
-        className="tap shrink-0 rounded-full bg-dhoop px-4 font-extrabold text-ink transition-transform active:translate-y-px"
+        className="tap shrink-0 rounded-full bg-ink px-4 font-extrabold text-paper transition-transform active:translate-y-px"
       >
         {t('city.promptCta')}
       </button>

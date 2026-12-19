@@ -6,10 +6,11 @@ import { FABRIC_ORDER, weekRazaiDay } from '../lib/drying.js'
 import { currentHourIndex, formatClock, formatTime, partsInTz, spokenRange } from '../lib/time.js'
 import CityPicker, { CityPrompt } from '../components/CityPicker.jsx'
 import DemoBadge from '../components/DemoBadge.jsx'
-import ScoreRing from '../components/ScoreRing.jsx'
+import SunMeter from '../components/SunMeter.jsx'
+import Jaali from '../components/Jaali.jsx'
 import FabricRow from '../components/FabricRow.jsx'
 import HourStrip from '../components/HourStrip.jsx'
-import { RainIcon, REASON_ICONS, RefreshIcon } from '../components/Icons.jsx'
+import { RainIcon, REASON_ICONS, RefreshIcon, ShareIcon } from '../components/Icons.jsx'
 import AlertCard from '../components/AlertCard.jsx'
 import DeadlinePlanner from '../components/DeadlinePlanner.jsx'
 import { usePersona } from '../state/PersonaContext.jsx'
@@ -52,82 +53,26 @@ export default function Today() {
 function TodayContent({ r, which, nowStamp }) {
   const { t } = useI18n()
   const { forecast, air } = useData()
-  const forecastHours = forecast.hours
   const extras = useMemo(() => dayExtras(forecast, air, r.date), [forecast, air, r.date])
-  const { say, persona } = usePersona()
   const headKey = `${which === 'kal' ? 'headlineKal' : 'headline'}.${r.band}`
+  const summary = useShareSummary(r, headKey, nowStamp, extras)
+  const [shareOpen, setShareOpen] = useState(false)
+  const [toast, showToast] = useToast()
+  const { say, persona } = usePersona()
   const bringTime = formatTime(r.bringInBy)
 
   return (
     <div className="space-y-4">
-      {/* Hero: score + headline + plan + why */}
-      <section className="card space-y-4" aria-labelledby="score-head">
-        <div className="flex items-center gap-4">
-          <ScoreRing score={r.score} band={r.band} label={t('score.label')} outOf={t('score.outOf')} />
-          <div className="min-w-0">
-            <p className="text-xs font-extrabold tracking-[0.14em] text-neel uppercase">{t('score.label')}</p>
-            <p className={`mt-1 text-[1.6rem] leading-[1.05] font-extrabold tracking-tight ${BAND_TEXT[r.band]}`}>
-              {t(`band.${r.band}`)}
-            </p>
-          </div>
-        </div>
-        <figure key={persona} className="persona-swap">
-          <figcaption className="flex items-center gap-1.5 text-sm font-bold text-ink-soft">
-            <span aria-hidden="true">{PERSONA_EMOJI[persona]}</span>
-            {t(`persona.says.${persona}`)}
-          </figcaption>
-          <h2 id="score-head" className="mt-1 text-[1.35rem] leading-snug font-extrabold tracking-tight">
-            {say(headKey, { date: r.date })}
-          </h2>
-        </figure>
-
-        {r.bestWindow ? (
-          <div className="grid grid-cols-2 gap-2">
-            <PlanTile label={t('plan.daalo')} value={formatTime(r.bestWindow.start)} sub={t('plan.atShort')} tone="neel" />
-            <PlanTile label={t('plan.utaaro')} value={formatTime(r.bringInBy)} sub={t('plan.beforeShort')} tone="ink" />
-          </div>
-        ) : (
-          <p className="rounded-2xl bg-ink/[0.05] px-4 py-3 text-sm font-bold">{t('plan.noWindow')}</p>
-        )}
-        {r.bestWindow && !r.rainCapped && (
-          <p key={persona + 'b'} className="persona-swap text-sm leading-snug font-semibold text-ink-soft">
-            {say('bringIn', { date: r.date, vars: { time: bringTime } })}
-          </p>
-        )}
-
-        <ul className="flex flex-wrap gap-2" aria-label={t('reasons.title')}>
-          {(r.reasons.length ? r.reasons : ['none']).map((key) => {
-            const Icon = REASON_ICONS[key]
-            const bad = ['nami', 'dhund', 'baarish'].includes(key)
-            return (
-              <li
-                key={key}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${
-                  bad ? 'bg-blush text-mirch-ink' : 'bg-dhoop-soft text-ink'
-                }`}
-              >
-                {Icon && <Icon size={16} />}
-                {t(`reason.${key}`)}
-              </li>
-            )
-          })}
-        </ul>
-      </section>
+      <Hero r={r} headKey={headKey} onShare={() => setShareOpen(true)} />
 
       {r.rainCapped && (
         <AlertCard icon={RainIcon} title={t('alert.rain')}>
           <span key={persona} className="persona-swap block">{say('rain', { date: r.date, vars: { time: bringTime } })}</span>
         </AlertCard>
       )}
-
       <DupattaAlert wind={extras.wind} date={r.date} />
 
-      <SharePanel r={r} headKey={headKey} nowStamp={nowStamp} extras={extras} />
-
-      <DeadlinePlanner hours={forecastHours} nowStamp={nowStamp} />
-
-      <KhidkiCard vent={extras.vent} date={r.date} />
-      <DhoopFunCard sun={extras.sun} fun={extras.fun} date={r.date} />
+      <DeadlinePlanner hours={forecast.hours} nowStamp={nowStamp} />
 
       {/* Per fabric */}
       <section className="card" aria-labelledby="fabrics-head">
@@ -148,20 +93,105 @@ function TodayContent({ r, which, nowStamp }) {
         <HourStrip strip={r.strip} nowStamp={which === 'aaj' ? nowStamp : null} />
       </section>
 
+      {/* The smaller household decisions: quieter, no card chrome */}
+      <KhidkiCard vent={extras.vent} date={r.date} />
+      <DhoopFunCard sun={extras.sun} fun={extras.fun} date={r.date} />
+
+      <section className="space-y-3 rounded-[28px] bg-dhoop-soft p-5" aria-labelledby="share-head">
+        <div>
+          <h2 id="share-head" className="text-xl font-extrabold">{t('share.title')}</h2>
+          <p className="text-sm text-ink-soft">{t('share.sub')}</p>
+        </div>
+        <ShareCard summary={summary} onToast={showToast} open={shareOpen} setOpen={setShareOpen} />
+        <TextForward text={shareText(summary, t)} onDone={showToast} />
+      </section>
+
       <NowFooter />
       <p className="px-2 text-center text-xs leading-relaxed text-ink-soft">{t('andaza.note')}</p>
+      <Toast msg={toast} />
     </div>
   )
 }
 
-// Share: WhatsApp Status card + text for the family group (CLAUDE.md §3 P0-4).
-function SharePanel({ r, headKey, nowStamp, extras }) {
+// The hero is the rooftop sky: neel panel, the Dhoop-meter, the persona's
+// verdict, when to hang and when to bring in, and a jaali parapet below.
+function Hero({ r, headKey, onShare }) {
+  const { t } = useI18n()
+  const { say, persona } = usePersona()
+  const bringTime = formatTime(r.bringInBy)
+  return (
+    <section className="relative overflow-hidden rounded-[28px] bg-neel text-paper shadow-[0_18px_40px_-20px_rgb(14_26_107/0.7)]" aria-labelledby="score-head">
+      <div className="space-y-4 px-5 pt-4 pb-5">
+        <div className="flex items-center gap-3">
+          <SunMeter score={r.score} band={r.band} label={`${t('score.label')}: ${r.score} ${t('score.outOf')}`} size={150} className="size-[118px] min-[360px]:size-[150px]" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-paper/75">{t('score.label')} {r.score}/10</p>
+            <p className="mt-0.5 text-[1.65rem] leading-[1.05] font-extrabold tracking-tight">{t(`band.${r.band}`)}</p>
+            <button
+              type="button"
+              onClick={onShare}
+              className="tap mt-3 -ml-1 inline-flex items-center gap-1.5 rounded-full whitespace-nowrap bg-paper/12 px-3 text-sm font-bold ring-1 ring-paper/25 transition-colors hover:bg-paper/20"
+            >
+              <ShareIcon size={16} />
+              {t('hero.share')}
+            </button>
+          </div>
+        </div>
+
+        <figure key={persona} className="persona-swap">
+          <figcaption className="flex items-center gap-1.5 text-sm font-semibold text-paper/75">
+            <span aria-hidden="true">{PERSONA_EMOJI[persona]}</span>
+            {t(`persona.says.${persona}`)}
+          </figcaption>
+          <h2 id="score-head" className="mt-1 text-[1.4rem] leading-snug font-extrabold tracking-tight">
+            {say(headKey, { date: r.date })}
+          </h2>
+        </figure>
+
+        {r.bestWindow ? (
+          <div className="grid grid-cols-2 gap-2">
+            <PlanTile label={t('plan.daalo')} value={formatTime(r.bestWindow.start)} sub={t('plan.atShort')} tone="dhoop" />
+            <PlanTile label={t('plan.utaaro')} value={bringTime} sub={t('plan.beforeShort')} tone="paper" />
+          </div>
+        ) : (
+          <p className="rounded-2xl bg-paper/12 px-4 py-3 text-sm font-bold">{t('plan.noWindow')}</p>
+        )}
+        {r.bestWindow && !r.rainCapped && (
+          <p key={persona + 'b'} className="persona-swap text-sm leading-snug font-semibold text-paper/80">
+            {say('bringIn', { date: r.date, vars: { time: bringTime } })}
+          </p>
+        )}
+
+        <ul className="flex flex-wrap gap-2" aria-label={t('reasons.title')}>
+          {(r.reasons.length ? r.reasons : ['none']).map((key) => {
+            const Icon = REASON_ICONS[key]
+            const bad = ['nami', 'dhund', 'baarish'].includes(key)
+            return (
+              <li
+                key={key}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${
+                  bad ? 'bg-blush text-mirch-ink' : 'bg-paper/12 text-paper ring-1 ring-paper/20'
+                }`}
+              >
+                {Icon && <Icon size={16} />}
+                {t(`reason.${key}`)}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+      <Jaali />
+    </section>
+  )
+}
+
+// Everything both share formats need, for the shown day.
+function useShareSummary(r, headKey, nowStamp, extras) {
   const { t, lang } = useI18n()
   const { forecast } = useData()
   const { say, persona } = usePersona()
-  const [toast, showToast] = useToast()
   const razai = useMemo(() => weekRazaiDay(forecast.hours, forecast.days), [forecast])
-  const summary = useMemo(
+  return useMemo(
     () =>
       shareSummary({
         report: r,
@@ -178,22 +208,10 @@ function SharePanel({ r, headKey, nowStamp, extras }) {
           fun: extras.fun ? `${t(`fun.${extras.fun.key}`)}: ${t(`fun.${extras.fun.key}.${extras.fun.level}`)}` : null,
         },
       }),
+    // t and say change with lang and persona, which are listed
     [r, forecast, razai, nowStamp, lang, persona, headKey, extras],
   )
-  return (
-    <section className="card space-y-3" aria-labelledby="share-head">
-      <div>
-        <h2 id="share-head" className="text-lg font-extrabold">{t('share.title')}</h2>
-        <p className="text-sm text-ink-soft">{t('share.sub')}</p>
-      </div>
-      <ShareCard summary={summary} onToast={showToast} />
-      <TextForward text={shareText(summary, t)} onDone={showToast} />
-      <Toast msg={toast} />
-    </section>
-  )
 }
-
-const BAND_TEXT = { high: 'text-sabz-ink', mid: 'text-narangi-ink', low: 'text-mirch-ink', none: 'text-ink-soft' }
 
 function DaySwitch({ value, onChange, hasKal }) {
   const { t } = useI18n()
@@ -223,8 +241,8 @@ function DaySwitch({ value, onChange, hasKal }) {
 
 function PlanTile({ label, value, sub, tone }) {
   return (
-    <div className={`rounded-2xl px-4 py-3 ${tone === 'neel' ? 'bg-neel text-paper' : 'bg-ink text-paper'}`}>
-      <p className="text-[0.7rem] font-bold tracking-wide uppercase opacity-80">{label}</p>
+    <div className={`rounded-2xl px-4 py-3 text-ink ${tone === 'dhoop' ? 'bg-dhoop' : 'bg-paper'}`}>
+      <p className="text-sm font-bold opacity-75">{label}</p>
       <p className="text-[1.9rem] leading-none font-extrabold tracking-tight tabular-nums">
         {value}
       </p>
@@ -252,7 +270,7 @@ function NowFooter() {
       <dl className="grid grid-cols-4 gap-2 text-center">
         {stats.map((s) => (
           <div key={s.k}>
-            <dt className="text-[0.65rem] font-bold text-ink-soft uppercase">{t(s.k)}</dt>
+            <dt className="text-[0.72rem] font-bold text-ink-soft">{t(s.k)}</dt>
             <dd className="text-base font-extrabold">
               {s.v}
               {s.unit && <span className="ml-0.5 text-[0.6rem] font-bold text-ink-soft">{s.unit}</span>}

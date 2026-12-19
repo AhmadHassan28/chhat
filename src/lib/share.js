@@ -7,7 +7,7 @@ import { addMinutes, shortDate, spokenTime, weekdayName } from './time.js'
 export { spokenTime }
 
 /** Shown on the card and at the end of the forwarded text. Update at deploy. */
-export const APP_URL = 'chhat.vercel.app'
+export const APP_URL = 'chhat-kappa.vercel.app'
 
 export const BAND_EMOJI = { high: '☀️', mid: '⛅', low: '🌥️', none: '🌧️' }
 

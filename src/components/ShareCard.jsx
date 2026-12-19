@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../lib/i18n.js'
 import { APP_URL, canShareFile, shareFileName } from '../lib/share.js'
 import Clothesline from './Clothesline.jsx'
+import SunMeter from './SunMeter.jsx'
 import Sheet from './Sheet.jsx'
 
 // WhatsApp Status card (CLAUDE.md §3 P0-4).
@@ -15,11 +16,14 @@ export const H = 640
 const PREVIEW = 0.6
 
 const BAND_FILL = { high: 'bg-sabz', mid: 'bg-narangi', low: 'bg-mirch', none: 'bg-dhund' }
-const BAND_RING = { high: '#12A05E', mid: '#F07D1A', low: '#E2412B', none: '#A3AAC0' }
 
-export default function ShareCard({ summary, onToast }) {
+// Works on its own (button + sheet), or controlled from outside via
+// open/setOpen (the hero's share button opens the same sheet).
+export default function ShareCard({ summary, onToast, open: openProp, setOpen: setOpenProp }) {
   const { t } = useI18n()
-  const [open, setOpen] = useState(false)
+  const [openOwn, setOpenOwn] = useState(false)
+  const open = openProp ?? openOwn
+  const setOpen = setOpenProp ?? setOpenOwn
   return (
     <>
       <button type="button" className="btn btn-primary w-full" onClick={() => setOpen(true)}>
@@ -137,7 +141,6 @@ function download(file) {
 // The card itself. Fixed pixel sizes on purpose: it must look identical on
 // every phone, whatever the screen width.
 function ShareArt({ ref, s, t }) {
-  const C = 2 * Math.PI * 46
   return (
     <div
       ref={ref}
@@ -164,23 +167,9 @@ function ShareArt({ ref, s, t }) {
 
       <div className="mx-5 mt-2.5 rounded-[24px] bg-paper px-5 py-3.5 shadow-[0_8px_24px_rgb(20_25_56/0.10)]">
         <div className="flex items-center gap-4">
-          <div className="relative size-[76px] shrink-0">
-            <svg viewBox="0 0 112 112" className="size-full -rotate-90" aria-hidden="true">
-              <circle cx="56" cy="56" r="46" fill="none" stroke="#141938" strokeOpacity="0.08" strokeWidth="11" />
-              <circle
-                cx="56" cy="56" r="46" fill="none" stroke={BAND_RING[s.band]} strokeWidth="11" strokeLinecap="round"
-                strokeDasharray={C} strokeDashoffset={C * (1 - s.score / 10)}
-              />
-            </svg>
-            <div className="absolute inset-0 grid place-items-center text-center leading-none">
-              <div>
-                <span className="block text-[34px] font-extrabold tracking-[-0.05em]">{s.score}</span>
-                <span className="block text-[11px] font-bold text-ink-soft">/10</span>
-              </div>
-            </div>
-          </div>
+          <SunMeter score={s.score} band={s.band} label={`${s.score}/10`} onNeel={false} still size={92} />
           <div className="min-w-0">
-            <p className="text-[11px] font-extrabold tracking-[0.14em] text-neel uppercase">{t('score.label')}</p>
+            <p className="text-[12px] font-bold text-ink-soft">{t('score.label')} {s.score}/10</p>
             <p className="mt-1 flex items-center gap-2 text-[19px] leading-tight font-extrabold">
               <span className={`inline-block size-3 shrink-0 rounded-full ${BAND_FILL[s.band]}`} />
               {t(`band.${s.band}`)}
@@ -210,12 +199,12 @@ function ShareArt({ ref, s, t }) {
       </ul>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between bg-ink px-6 py-3.5 text-paper">
-        <div>
-          <p className="text-[15px] font-extrabold">{APP_URL}</p>
-          <p className="text-[11px] opacity-70">{t('share.data')}</p>
+      <div className="flex shrink-0 items-end justify-between gap-3 bg-ink px-5 py-3.5 text-paper">
+        <div className="min-w-0">
+          <p className="text-[12px] font-extrabold text-dhoop">{t('share.footer')}</p>
+          <p className="text-[16px] leading-tight font-extrabold whitespace-nowrap">{APP_URL}</p>
         </div>
-        <span className="rounded-full bg-dhoop px-3 py-1 text-[12px] font-extrabold text-ink">{t('share.footer')}</span>
+        <p className="shrink-0 text-right text-[10px] leading-snug opacity-70">{t('share.data')}</p>
       </div>
     </div>
   )
@@ -224,7 +213,7 @@ function ShareArt({ ref, s, t }) {
 function Tile({ label, value, sub, cls }) {
   return (
     <div className={`rounded-2xl px-4 py-2 text-paper ${cls}`}>
-      <p className="text-[10px] font-bold tracking-wide uppercase opacity-80">{label}</p>
+      <p className="text-[12px] font-bold opacity-75">{label}</p>
       <p className="mt-0.5 flex items-baseline gap-1.5">
         <span className="text-[24px] leading-none font-extrabold tracking-tight tabular-nums">{value}</span>
         {sub && <span className="text-[12px] font-bold whitespace-nowrap opacity-80">{sub}</span>}

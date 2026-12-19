@@ -14,7 +14,7 @@ export default function DemoBadge() {
         demo ? 'bg-dhoop-soft ring-dhoop/60' : 'bg-neel-soft ring-neel/20'
       }`}
     >
-      <span className="shrink-0 rounded-full bg-ink px-2.5 py-0.5 text-[0.7rem] font-extrabold tracking-wide text-paper uppercase">
+      <span className="shrink-0 rounded-full bg-ink px-2.5 py-0.5 text-[0.8rem] font-extrabold text-paper">
         {demo ? t('demo.badge') : t('stale.badge')}
       </span>
       <p className="order-last basis-full leading-snug text-ink">

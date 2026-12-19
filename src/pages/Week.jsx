@@ -56,7 +56,7 @@ function WeekContent({ forecast }) {
             <CrownIcon size={30} />
           </span>
           <div className="min-w-0">
-            <p id="razai-head" className="text-xs font-extrabold tracking-[0.14em] text-neel uppercase">{t('week.razai.title')}</p>
+            <p id="razai-head" className="text-xs font-extrabold text-neel">{t('week.razai.title')}</p>
             {razai ? (
               <p className="text-[1.9rem] leading-none font-extrabold tracking-tight">
                 {label(razai.date)}

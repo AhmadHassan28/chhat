@@ -274,6 +274,8 @@ tests/         drying.test.js deadline.test.js windows.test.js feedback.test.js
   Status fills are not text colours: use the `*-ink` variant for text.
 - **Type:** Bricolage Grotesque Variable (display + body, weights 400–800, tight tracking on big headings) and **Shrikhand** for the "Chhat" wordmark only. Both self-hosted via @fontsource (latin subsets) so offline and share images work. Big numbers (score 64–80px) in Bricolage 800.
 - **Motif:** inline SVG clothesline in the header: kurta, jeans, dupatta swing like pendulums from their pegs with an occasional gust; sun rays turn slowly; clouds drift. Starburst sticker ("Pakistan mein pehli dafa") and yellow marker highlight on key words.
+- **Hero = rooftop sky (Design pass 2):** the Today hero is a full neel panel. The score is the **Dhoop-meter**: a sun disc with the number in Shrikhand and 10 rays, one lit per point; lit rays switch on one by one on load (the page's single orchestrated moment). Neel panels end in a **jaali munder** (rooftop parapet with a lattice of dhoop diamonds), reused on the Pakistan big number. Spend boldness only there.
+- **Labels:** sentence case, no tracked ALL-CAPS eyebrows. Secondary info (khidki, dhoop/mood) uses `card-quiet` (no shadow) so the main cards lead.
 - **Cards:** 24px radius, paper background, hairline border + soft shadow, generous padding; one idea per card. Icon tiles are 48px rounded squares in neel/dhoop/blush.
 - **Buttons:** pill, ≥52px tall, tactile: a solid offset shadow they sink into on press (`btn btn-primary`, `btn btn-ghost`).
 - **Bottom nav:** floating dark ink bar; a dhoop pill slides behind the active tab with a slight spring.

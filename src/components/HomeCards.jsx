@@ -33,7 +33,7 @@ export function KhidkiCard({ vent, date }) {
   if (!vent) return null
   const range = spokenRange(vent.start, vent.end)
   return (
-    <section className="card space-y-3" aria-labelledby="khidki-head">
+    <section className="card-quiet space-y-3" aria-labelledby="khidki-head">
       <div className="flex items-center gap-3">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-neel-soft text-neel">
           <WindowIcon size={24} />
@@ -48,7 +48,7 @@ export function KhidkiCard({ vent, date }) {
 
       <div className="grid grid-cols-[1fr_auto] items-end gap-2 rounded-2xl bg-ink/[0.04] px-4 py-3">
         <div>
-          <p className="text-xs font-bold text-ink-soft uppercase">
+          <p className="text-xs font-bold text-ink-soft">
             {t(vent.verdict === 'closed' ? 'khidki.leastBad' : 'khidki.best')}
           </p>
           <p className="text-[1.6rem] leading-none font-extrabold tracking-tight tabular-nums">
@@ -77,13 +77,13 @@ export function DhoopFunCard({ sun, fun, date }) {
   const { t } = useI18n()
   const { say, persona } = usePersona()
   return (
-    <section className="card divide-y divide-ink/[0.07] !py-2" aria-label={`${t('dhoop.title')} · ${t('fun.title')}`}>
+    <section className="card-quiet divide-y divide-ink/[0.07] !py-2" aria-label={`${t('dhoop.title')} · ${t('fun.title')}`}>
       <div className="flex gap-3 py-3">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-dhoop-soft text-ink">
           <SunIcon size={24} />
         </span>
         <div className="min-w-0">
-          <p className="text-xs font-bold text-ink-soft uppercase">{t('dhoop.title')}</p>
+          <p className="text-xs font-bold text-ink-soft">{t('dhoop.title')}</p>
           <p className="text-lg leading-tight font-extrabold">
             {sun ? t('time.range', { range: spokenRange(sun.start, sun.end) }) : t('dhoop.none')}
             {sun && <span className="ml-1.5 text-sm font-bold text-ink-soft">{t('dhoop.temp', { temp: sun.temp })}</span>}
@@ -100,7 +100,7 @@ export function DhoopFunCard({ sun, fun, date }) {
             {FUN_EMOJI[fun.key]}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-ink-soft uppercase">{t('fun.title')}</p>
+            <p className="text-xs font-bold text-ink-soft">{t('fun.title')}</p>
             <p className="text-lg leading-tight font-extrabold">
               {t(`fun.${fun.key}`)}: {t(`fun.${fun.key}.${fun.level}`)}
             </p>

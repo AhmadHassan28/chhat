@@ -13,7 +13,7 @@ export default function AlertCard({ icon: Icon, title, children, tone = 'alert' 
         </span>
       )}
       <div className="min-w-0">
-        {title && <p className="text-xs font-extrabold tracking-wide uppercase opacity-80">{title}</p>}
+        {title && <p className="text-xs font-extrabold opacity-80">{title}</p>}
         <p className="leading-snug font-semibold">{children}</p>
       </div>
     </div>

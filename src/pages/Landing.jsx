@@ -14,7 +14,7 @@ export default function Landing() {
     <>
       <section className="relative pt-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-extrabold tracking-[0.18em] text-neel uppercase">{t('landing.kicker')}</p>
+          <p className="text-xs font-extrabold text-neel">{t('landing.kicker')}</p>
           <Sticker label={t('landing.sticker')} />
         </div>
         <h1 className="mt-1 max-w-[15ch] text-[2.9rem] leading-[0.98] font-extrabold tracking-[-0.035em]">

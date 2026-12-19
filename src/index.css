@@ -84,6 +84,14 @@ p { text-wrap: pretty; }
   padding: 1.25rem;
 }
 
+/* Secondary info: same shape, no lift, so the main cards lead */
+@utility card-quiet {
+  background: rgb(255 251 243 / 0.55);
+  border-radius: var(--radius-card);
+  border: 1px solid rgb(20 25 56 / 0.08);
+  padding: 1.25rem;
+}
+
 /* Tap targets ≥ 44px */
 @utility tap {
   min-height: 44px;
@@ -238,6 +246,11 @@ dialog.sheet { overscroll-behavior: contain; }
 .score-pop { animation: pop 420ms var(--ease-spring) both; }
 @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
 .bar { transform-origin: bottom; animation: grow 420ms var(--ease-out) both; transition: height 380ms var(--ease-out); }
+/* Dhoop-meter: lit rays switch on one by one, the sun disc pops */
+.ray-on { transform-box: fill-box; transform-origin: center; animation: ray-on 460ms var(--ease-spring) both; }
+@keyframes ray-on { from { stroke: var(--ray-off); transform: scale(0.35); } }
+.disc-pop { transform-box: fill-box; transform-origin: center; animation: dot-in 560ms var(--ease-spring) both; }
+
 /* map dots pop in one after another */
 .dot-pop { transform-box: fill-box; transform-origin: center; animation: dot-in 420ms var(--ease-spring) both; }
 @keyframes dot-in { from { transform: scale(0); opacity: 0; } }
