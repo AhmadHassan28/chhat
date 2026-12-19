@@ -1,12 +1,169 @@
 import { useI18n } from '../lib/i18n.js'
-import Placeholder from '../components/Placeholder.jsx'
+import {
+  D_GOOD, FABRICS, FABRIC_ORDER, FOG_FACTOR, NIGHT_FACTOR, RAIN_PROB_LIMIT, VERY_HUMID_FACTOR, VERY_HUMID_RH,
+} from '../lib/drying.js'
+import tests from '../data/rooftop-tests.json'
+
+// Science page (CLAUDE.md §9b). Every number shown here is imported from
+// drying.js, so the page can never drift from the engine.
+const SOURCES = [
+  { key: 'metservice', href: 'https://blog.metservice.com/node/1165' },
+  { key: 'fao', href: 'https://www.fao.org/4/x0490e/x0490e00.htm' },
+  { key: 'openmeteo', href: 'https://open-meteo.com/' },
+  {
+    key: 'metoffice',
+    href: 'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2025/laundry-and-outfit-planning-among-the-leading-motivations-behind-checking-the-forecast-research-reveals',
+  },
+]
 
 export default function Science() {
   const { t } = useI18n()
+  const rules = [
+    ['☀️', t('sci.rule.et0')],
+    ['🏜️', t('sci.rule.vpd')],
+    ['🍃', t('sci.rule.wind')],
+    ['🌙', t('sci.rule.night', { f: NIGHT_FACTOR })],
+    ['💧', t('sci.rule.humid', { rh: VERY_HUMID_RH, f: VERY_HUMID_FACTOR })],
+    ['🌫️', t('sci.rule.fog', { f: FOG_FACTOR })],
+    ['🌧️', t('sci.rule.rain', { p: RAIN_PROB_LIMIT })],
+  ]
   return (
     <>
       <h1 className="pt-2 text-[2rem] leading-tight font-extrabold tracking-tight">{t('page.science.title')}</h1>
-      <Placeholder name="#science" />
+      <p className="-mt-1 text-[1.05rem] leading-relaxed text-ink-soft">{t('sci.intro')}</p>
+
+      <div className="stagger space-y-4">
+        {/* The one bold moment: the formula on neel */}
+        <section className="rounded-[28px] bg-neel p-5 text-paper shadow-[0_18px_40px_-20px_rgb(14_26_107/0.7)]">
+          <h2 className="text-sm font-bold opacity-80">{t('sci.formula.title')}</h2>
+          <p className="mt-1 text-[1.6rem] leading-tight font-extrabold tracking-tight">
+            {t('sci.formula')}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed opacity-85">{t('sci.formula.body')}</p>
+        </section>
+
+        <section className="card" aria-labelledby="rules-head">
+          <h2 id="rules-head" className="text-lg font-extrabold">{t('sci.rules.title')}</h2>
+          <ul className="mt-2 space-y-2.5">
+            {rules.map(([icon, text]) => (
+              <li key={icon} className="flex gap-3 text-sm leading-relaxed">
+                <span aria-hidden="true" className="w-6 shrink-0 text-center text-lg leading-6">{icon}</span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="card" aria-labelledby="score-head">
+          <h2 id="score-head" className="text-lg font-extrabold">{t('sci.score.title')}</h2>
+          <p className="mt-1 text-sm leading-relaxed">{t('sci.score.body', { g: D_GOOD })}</p>
+        </section>
+
+        <section className="card" aria-labelledby="fabric-head">
+          <h2 id="fabric-head" className="text-lg font-extrabold">{t('sci.fabric.title')}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t('sci.fabric.body')}</p>
+          <table className="mt-3 w-full text-left text-sm">
+            <thead className="text-xs text-ink-soft">
+              <tr>
+                <th className="pb-1 font-bold">{t('sci.fabric.col.fabric')}</th>
+                <th className="pb-1 text-right font-bold">{t('sci.fabric.col.need')}</th>
+                <th className="pb-1 text-right font-bold">{t('sci.fabric.col.time')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FABRIC_ORDER.map((f) => (
+                <tr key={f} className="border-t border-ink/8">
+                  <td className="py-2 pr-2">
+                    <span className="font-bold">{t(`fabric.${f}`)}</span>
+                  </td>
+                  <td className="py-2 text-right font-bold tabular-nums">{FABRICS[f].toFixed(2)} mm</td>
+                  <td className="py-2 pl-2 text-right whitespace-nowrap">{t(`sci.fabric.t.${f}`)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="card-quiet" aria-labelledby="time-head">
+          <h2 id="time-head" className="font-extrabold">{t('sci.time.title')}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t('sci.time.body')}</p>
+        </section>
+
+        <RooftopTests />
+
+        <section className="card-quiet" aria-labelledby="acc-head">
+          <h2 id="acc-head" className="font-extrabold">{t('sci.acc.title')}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t('sci.acc.empty')}</p>
+        </section>
+
+        <section className="rounded-[28px] bg-dhoop-soft p-5" aria-labelledby="honest-head">
+          <h2 id="honest-head" className="text-lg font-extrabold">{t('sci.honest.title')}</h2>
+          <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="flex gap-2">
+                <span aria-hidden="true" className="font-extrabold text-neel">·</span>
+                {t(`sci.honest.${n}`)}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="card" aria-labelledby="src-head">
+          <h2 id="src-head" className="text-lg font-extrabold">{t('sci.sources.title')}</h2>
+          <ul className="mt-2 space-y-2">
+            {SOURCES.map((s) => (
+              <li key={s.key}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap flex items-center justify-between gap-3 rounded-2xl bg-neel-soft px-4 py-2.5 text-sm font-bold text-neel-deep"
+                >
+                  <span>{t(`sci.src.${s.key}`)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
+  )
+}
+
+// "Hum ne khud test kiya" — rows come from src/data/rooftop-tests.json.
+function RooftopTests() {
+  const { t } = useI18n()
+  const rows = tests.rows ?? []
+  const filled = rows.some((r) => r.actual)
+  const cell = (v) => (v ? v : '—')
+  const fabric = (f) => (f ? t(`fabric.${f}`, {}) : '')
+  const cols = ['date', 'city', 'fabric', 'app', 'actual']
+  return (
+    <section className="card !px-3" aria-labelledby="tests-head">
+      <h2 id="tests-head" className="px-2 text-lg font-extrabold">{t('sci.tests.title')}</h2>
+      <p className="mt-1 px-2 text-sm leading-relaxed text-ink-soft">{t('sci.tests.body')}</p>
+      <table className="mt-3 w-full table-fixed text-left text-xs">
+        <thead className="text-ink-soft">
+          <tr>
+            {cols.map((c) => (
+              <th key={c} className="px-1.5 pb-1 font-bold first:pl-2">{t(`sci.tests.col.${c}`)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t border-ink/8 align-top">
+              <td className="px-1.5 py-2 pl-2 tabular-nums">{cell(r.date)}</td>
+              <td className="truncate px-1.5 py-2">{cell(r.city)}</td>
+              <td className="px-1.5 py-2">{cell(fabric(r.fabric))}</td>
+              <td className="px-1.5 py-2 font-bold">{cell(r.estimate)}</td>
+              <td className="px-1.5 py-2 font-bold text-neel">{cell(r.actual)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!filled && <p className="mt-2 px-2 text-xs text-ink-soft">{t('sci.tests.empty')}</p>}
+    </section>
   )
 }
