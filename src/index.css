@@ -277,3 +277,39 @@ dialog.sheet { overscroll-behavior: contain; }
   .drip, .rain-fall { animation: none !important; }
 }
 .replay-range { accent-color: var(--color-neel); height: 44px; }
+
+/* ── Landing scroll story (StoryScroll.jsx) ─────────────────────────
+   JS writes --p, --c0…--c5 and a few scene values; CSS only maps them
+   to transform/opacity. Depth = CSS perspective, no WebGL. */
+.story-scene { --c0: 1; --intro: 0; --fog: 1; --sx: 40; --sy: 210; --night: 0; --eve: 0; --smog: 0; perspective: 900px; }
+.story-stage { background: var(--color-sky); }
+.story-3d {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc((1 - var(--intro)) * 16deg)) scale(calc(1.08 - var(--intro) * 0.08));
+  will-change: transform;
+}
+.story-eve { opacity: calc(var(--eve) * (1 - var(--night))); }
+.story-smog { opacity: calc(var(--smog) * 0.7); }
+.story-night { opacity: var(--night); }
+.story-sun { opacity: calc(1 - var(--night)); transform: translate(calc(var(--sx) * 1px), calc(var(--sy) * 1px)) scale(calc(1 + var(--meter, 0) * 0.55)); }
+.story-ray {
+  stroke: #FFB81C;
+  opacity: calc(0.22 + 0.78 * max(clamp(0, var(--score, 0) - var(--r), 1), 1 - var(--meter, 0)));
+}
+.story-meter { opacity: var(--meter, 0); }
+.story-far { transform: translateY(calc(var(--p, 0) * -16px)); }
+.story-mid { transform: translateY(calc(var(--p, 0) * -32px)); }
+.story-near { transform: translateY(calc(var(--p, 0) * -10px)); }
+.story-fog { opacity: var(--fog); }
+.story-dry { opacity: var(--d); }
+.story-uni { opacity: var(--uni, 0); transform: translateY(calc((1 - var(--uni, 0)) * -24px)); }
+.story-card {
+  opacity: var(--v, 0);
+  transform: translateY(calc((1 - var(--v, 0)) * 18px)) scale(calc(0.97 + var(--v, 0) * 0.03));
+  pointer-events: none;
+}
+.story-scene[data-end="1"] .story-cta { pointer-events: auto; }
+.story-rail { transform: scaleX(clamp(0, var(--p, 0) * 6 - var(--i), 1)); }
+.story-hint { opacity: calc(1 - var(--intro) * 1.4); }
+.story-chip-fill { transform: scaleX(var(--d, 0)); }
+.story-chip-done { opacity: calc((var(--d, 0) - 0.95) * 20); }

@@ -5,6 +5,7 @@ import { getNational, todayIn } from '../lib/api.js'
 import { CITIES } from '../lib/location.js'
 import { cityScores, formatPeople, GOOD_THRESHOLD, peopleWithGoodDhulai } from '../lib/national.js'
 import Jaali from '../components/Jaali.jsx'
+import StoryScroll from '../components/StoryScroll.jsx'
 
 const METOFFICE =
   'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2025/laundry-and-outfit-planning-among-the-leading-motivations-behind-checking-the-forecast-research-reveals'
@@ -14,15 +15,10 @@ const WHY = [
   { key: 'first', icon: '🇵🇰' },
 ]
 
-const FEATURES = [
-  { n: 'f1', icon: ScoreIcon, tile: 'bg-neel text-paper' },
-  { n: 'f2', icon: ClockIcon, tile: 'bg-dhoop text-ink' },
-  { n: 'f3', icon: WindowIcon, tile: 'bg-blush text-mirch-ink' },
-]
-
 export default function Landing() {
   const { t } = useI18n()
   const { startDemo } = useData()
+  const nat = useNationalBig()
   return (
     <>
       <section className="relative pt-3">
@@ -36,7 +32,7 @@ export default function Landing() {
         <p className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed text-ink-soft">{t('app.subTagline')}</p>
       </section>
 
-      <BigNumber />
+      <BigNumber nat={nat} />
 
       <div className="flex flex-col gap-3 pt-1 min-[380px]:flex-row">
         <a href="#today" className="btn btn-primary flex-1">
@@ -49,19 +45,7 @@ export default function Landing() {
       </div>
       <p className="text-center text-xs font-semibold text-ink-soft">{t('landing.free')}</p>
 
-      <ul className="stagger grid gap-3 pt-2">
-        {FEATURES.map(({ n, icon: Icon, tile }) => (
-          <li key={n} className="card flex items-start gap-4">
-            <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tile}`}>
-              <Icon />
-            </span>
-            <div>
-              <h2 className="text-lg leading-snug font-extrabold">{t(`landing.${n}.title`)}</h2>
-              <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{t(`landing.${n}.body`)}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <StoryScroll big={nat.people > 0 ? nat.big : null} />
 
       <section className="card-quiet" aria-labelledby="why-head">
         <h2 id="why-head" className="text-lg font-extrabold">{t('landing.why.title')}</h2>
@@ -100,19 +84,24 @@ export default function Landing() {
 
 // Live big number (§9.3). Shares the 60-min 'national' cache with the
 // Pakistan page, so landing → today stays within 3 network calls.
-function BigNumber() {
-  const { t, lang } = useI18n()
-  const [nat, setNat] = useState(null)
+function useNationalBig() {
+  const { lang } = useI18n()
+  const [data, setData] = useState(null)
   useEffect(() => {
     let alive = true
-    getNational(CITIES).then((r) => alive && setNat(r))
+    getNational(CITIES).then((r) => alive && setData(r))
     return () => {
       alive = false
     }
   }, [])
-  const scores = nat ? cityScores(nat.items, todayIn('Asia/Karachi')) : []
+  const scores = data ? cityScores(data.items, todayIn('Asia/Karachi')) : []
   const people = peopleWithGoodDhulai(scores, GOOD_THRESHOLD)
-  const big = formatPeople(people, lang)
+  return { data, scores, people, big: formatPeople(people, lang), isDemo: Boolean(data?.isDemo) }
+}
+
+function BigNumber({ nat: { data, scores, people, big, isDemo } }) {
+  const { t } = useI18n()
+  const nat = data
   return (
     <a
       href="#pakistan"
@@ -134,7 +123,7 @@ function BigNumber() {
           <p className="text-xl leading-snug font-extrabold">{t('pk.big.none')}</p>
         )}
         <p className="mt-3 flex items-center justify-between gap-2 text-sm font-bold">
-          <span className="opacity-80">{nat?.isDemo ? t('pk.demo') : t('landing.big.more')}</span>
+          <span className="opacity-80">{isDemo ? t('pk.demo') : t('landing.big.more')}</span>
           <span aria-hidden="true" className="text-dhoop">→</span>
         </p>
       </div>
@@ -159,34 +148,5 @@ function Sticker({ label }) {
         {label}
       </span>
     </div>
-  )
-}
-
-const ip = {
-  width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
-  strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true,
-}
-function ScoreIcon() {
-  return (
-    <svg {...ip}>
-      <path d="M4 16a8 8 0 1 1 16 0" />
-      <path d="M12 16l4-5" />
-    </svg>
-  )
-}
-function ClockIcon() {
-  return (
-    <svg {...ip}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </svg>
-  )
-}
-function WindowIcon() {
-  return (
-    <svg {...ip}>
-      <rect x="4" y="3.5" width="16" height="17" rx="2" />
-      <path d="M12 3.5v17M4 12h16" />
-    </svg>
   )
 }
