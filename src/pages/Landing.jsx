@@ -6,6 +6,7 @@ import { CITIES } from '../lib/location.js'
 import { cityScores, formatPeople, GOOD_THRESHOLD, peopleWithGoodDhulai } from '../lib/national.js'
 import Jaali from '../components/Jaali.jsx'
 import StoryScroll from '../components/StoryScroll.jsx'
+import ExplodedView from '../components/ExplodedView.jsx'
 
 const METOFFICE =
   'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2025/laundry-and-outfit-planning-among-the-leading-motivations-behind-checking-the-forecast-research-reveals'
@@ -32,8 +33,6 @@ export default function Landing() {
         <p className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed text-ink-soft">{t('app.subTagline')}</p>
       </section>
 
-      <BigNumber nat={nat} />
-
       <div className="flex flex-col gap-3 pt-1 min-[380px]:flex-row">
         <a href="#today" className="btn btn-primary flex-1">
           {t('page.landing.cta')}
@@ -44,6 +43,10 @@ export default function Landing() {
         </a>
       </div>
       <p className="text-center text-xs font-semibold text-ink-soft">{t('landing.free')}</p>
+
+      <ExplodedView />
+
+      <BigNumber nat={nat} />
 
       <StoryScroll big={nat.people > 0 ? nat.big : null} />
 

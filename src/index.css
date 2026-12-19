@@ -313,3 +313,62 @@ dialog.sheet { overscroll-behavior: contain; }
 .story-hint { opacity: calc(1 - var(--intro) * 1.4); }
 .story-chip-fill { transform: scaleX(var(--d, 0)); }
 .story-chip-done { opacity: calc((var(--d, 0) - 0.95) * 20); }
+
+/* ── Exploded view (ExplodedView.jsx) ───────────────────────────────
+   --tilt 0→1 swings the card into isometric 3D, --x0…--x4 lift each
+   layer, --l0…--l4 draw its label. Transforms/opacity only. */
+.xv-stage { --tilt: 0; --cap0: 1; }
+.xv-world { perspective: 1100px; perspective-origin: 50% 35%; }
+.xv-rig {
+  --k: calc(1 - (1 - var(--s, 1)) * var(--tilt));
+  width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform:
+    translate(calc(var(--tilt) * -70px), calc(var(--tilt) * 84px))
+    scale3d(var(--k), var(--k), var(--k))
+    rotateX(calc(var(--tilt) * 58deg))
+    rotateZ(calc(var(--tilt) * -30deg));
+}
+.xv-layer {
+  position: absolute; left: -82px; top: -104px; width: 164px; height: 208px;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--z) * (1px + 74px * var(--x))));
+}
+.xv-plate {
+  position: absolute; inset: 0; border-radius: 22px; padding: 12px;
+  box-shadow: 0 0 0 1px rgb(20 25 56 / 0.08), 0 14px 30px -18px rgb(20 25 56 / 0.5);
+  backface-visibility: hidden;
+}
+.xv-edge {
+  position: absolute; inset: 0; border-radius: 22px;
+  background: rgb(14 26 107 / 0.32);
+  transform: translateZ(-7px);
+  opacity: var(--tilt);
+}
+.xv-anchor { position: absolute; right: 0; top: 30%; width: 1px; height: 1px; }
+.xv-lines line {
+  stroke: var(--color-ink); stroke-width: 1.5; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--l, 0));
+  opacity: min(1, calc(var(--l, 0) * 3));
+}
+.xv-lines circle {
+  fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2;
+  opacity: min(1, calc(var(--l, 0) * 3));
+}
+.xv-tag {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  width: 136px; height: 40px; border-radius: 12px; padding: 4px 8px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 1px rgb(20 25 56 / 0.08), 0 8px 18px -12px rgb(20 25 56 / 0.5);
+  opacity: var(--l, 0);
+}
+.xv-tag p { text-wrap: nowrap; }
+.xv-shadow {
+  width: 240px; height: 70px; margin-left: -120px; margin-top: 130px;
+  border-radius: 9999px; background: rgb(14 26 107 / 0.28); filter: blur(18px);
+  opacity: calc(0.35 + var(--tilt) * 0.5);
+  transform: translateX(calc(var(--tilt) * -60px)) scaleX(calc((0.8 + var(--tilt) * 0.3) * var(--s, 1)));
+}
+.xv-cap { opacity: var(--v, 0); transform: translateY(calc((1 - var(--v, 0)) * 6px)); }
+.xv-cta { opacity: var(--cap3, 0); transform: translateY(calc((1 - var(--cap3, 0)) * 10px)); pointer-events: none; }
+.xv-stage[data-end="1"] .xv-cta { pointer-events: auto; }
