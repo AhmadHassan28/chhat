@@ -199,6 +199,13 @@ p { text-wrap: pretty; }
   animation: marker 520ms var(--ease-out) 260ms both;
 }
 
+/* Share card: the clothesline stands still so the image is crisp */
+.still .cloth, .still .cloth > g, .still .sun-rays, .still .cloud { animation: none !important; }
+
+/* Toast rises in above the bottom nav */
+.toast { animation: toast-in var(--dur-ui) var(--ease-spring) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

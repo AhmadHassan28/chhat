@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useI18n } from '../lib/i18n.js'
 import { useData } from '../state/DataContext.jsx'
 import { buildDayReports } from '../lib/today.js'
-import { FABRIC_ORDER } from '../lib/drying.js'
+import { FABRIC_ORDER, weekRazaiDay } from '../lib/drying.js'
 import { currentHourIndex, formatClock, formatTime, partsInTz } from '../lib/time.js'
 import CityPicker, { CityPrompt } from '../components/CityPicker.jsx'
 import DemoBadge from '../components/DemoBadge.jsx'
@@ -14,6 +14,10 @@ import AlertCard from '../components/AlertCard.jsx'
 import DeadlinePlanner from '../components/DeadlinePlanner.jsx'
 import { usePersona } from '../state/PersonaContext.jsx'
 import { PERSONA_EMOJI } from '../lib/personas.js'
+import { shareSummary, shareText } from '../lib/share.js'
+import ShareCard from '../components/ShareCard.jsx'
+import TextForward from '../components/TextForward.jsx'
+import Toast, { useToast } from '../components/Toast.jsx'
 
 export default function Today() {
   const { t } = useI18n()
@@ -113,6 +117,8 @@ function TodayContent({ r, which, nowStamp }) {
         </AlertCard>
       )}
 
+      <SharePanel r={r} headKey={headKey} nowStamp={nowStamp} />
+
       <DeadlinePlanner hours={forecastHours} nowStamp={nowStamp} />
 
       {/* Per fabric */}
@@ -137,6 +143,40 @@ function TodayContent({ r, which, nowStamp }) {
       <NowFooter />
       <p className="px-2 text-center text-xs leading-relaxed text-ink-soft">{t('andaza.note')}</p>
     </div>
+  )
+}
+
+// Share: WhatsApp Status card + text for the family group (CLAUDE.md §3 P0-4).
+function SharePanel({ r, headKey, nowStamp }) {
+  const { t, lang } = useI18n()
+  const { forecast } = useData()
+  const { say, persona } = usePersona()
+  const [toast, showToast] = useToast()
+  const razai = useMemo(() => weekRazaiDay(forecast.hours, forecast.days), [forecast])
+  const summary = useMemo(
+    () =>
+      shareSummary({
+        report: r,
+        cityName: forecast.location.name,
+        razai,
+        todayISO: nowStamp.slice(0, 10),
+        lang,
+        t,
+        headline: say(headKey, { date: r.date }),
+        personaLabel: t(`persona.says.${persona}`),
+      }),
+    [r, forecast, razai, nowStamp, lang, persona, headKey],
+  )
+  return (
+    <section className="card space-y-3" aria-labelledby="share-head">
+      <div>
+        <h2 id="share-head" className="text-lg font-extrabold">{t('share.title')}</h2>
+        <p className="text-sm text-ink-soft">{t('share.sub')}</p>
+      </div>
+      <ShareCard summary={summary} onToast={showToast} />
+      <TextForward text={shareText(summary, t)} onDone={showToast} />
+      <Toast msg={toast} />
+    </section>
   )
 }
 
