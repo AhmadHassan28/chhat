@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../lib/i18n.js'
 import { useData } from '../state/DataContext.jsx'
-import { buildDayReports } from '../lib/today.js'
+import { buildDayReports, dayExtras } from '../lib/today.js'
 import { FABRIC_ORDER, weekRazaiDay } from '../lib/drying.js'
-import { currentHourIndex, formatClock, formatTime, partsInTz } from '../lib/time.js'
+import { currentHourIndex, formatClock, formatTime, partsInTz, spokenRange } from '../lib/time.js'
 import CityPicker, { CityPrompt } from '../components/CityPicker.jsx'
 import DemoBadge from '../components/DemoBadge.jsx'
 import ScoreRing from '../components/ScoreRing.jsx'
@@ -18,6 +18,7 @@ import { shareSummary, shareText } from '../lib/share.js'
 import ShareCard from '../components/ShareCard.jsx'
 import TextForward from '../components/TextForward.jsx'
 import Toast, { useToast } from '../components/Toast.jsx'
+import { DhoopFunCard, DupattaAlert, FUN_EMOJI, KhidkiCard } from '../components/HomeCards.jsx'
 
 export default function Today() {
   const { t } = useI18n()
@@ -50,7 +51,9 @@ export default function Today() {
 
 function TodayContent({ r, which, nowStamp }) {
   const { t } = useI18n()
-  const forecastHours = useData().forecast.hours
+  const { forecast, air } = useData()
+  const forecastHours = forecast.hours
+  const extras = useMemo(() => dayExtras(forecast, air, r.date), [forecast, air, r.date])
   const { say, persona } = usePersona()
   const headKey = `${which === 'kal' ? 'headlineKal' : 'headline'}.${r.band}`
   const bringTime = formatTime(r.bringInBy)
@@ -117,9 +120,14 @@ function TodayContent({ r, which, nowStamp }) {
         </AlertCard>
       )}
 
-      <SharePanel r={r} headKey={headKey} nowStamp={nowStamp} />
+      <DupattaAlert wind={extras.wind} date={r.date} />
+
+      <SharePanel r={r} headKey={headKey} nowStamp={nowStamp} extras={extras} />
 
       <DeadlinePlanner hours={forecastHours} nowStamp={nowStamp} />
+
+      <KhidkiCard vent={extras.vent} date={r.date} />
+      <DhoopFunCard sun={extras.sun} fun={extras.fun} date={r.date} />
 
       {/* Per fabric */}
       <section className="card" aria-labelledby="fabrics-head">
@@ -147,7 +155,7 @@ function TodayContent({ r, which, nowStamp }) {
 }
 
 // Share: WhatsApp Status card + text for the family group (CLAUDE.md §3 P0-4).
-function SharePanel({ r, headKey, nowStamp }) {
+function SharePanel({ r, headKey, nowStamp, extras }) {
   const { t, lang } = useI18n()
   const { forecast } = useData()
   const { say, persona } = usePersona()
@@ -164,8 +172,13 @@ function SharePanel({ r, headKey, nowStamp }) {
         t,
         headline: say(headKey, { date: r.date }),
         personaLabel: t(`persona.says.${persona}`),
+        extras: {
+          khidki: extras.vent ? t(`khidki.share.${extras.vent.verdict}`, { time: spokenRange(extras.vent.start, extras.vent.end) }) : null,
+          funIcon: extras.fun ? FUN_EMOJI[extras.fun.key] : null,
+          fun: extras.fun ? `${t(`fun.${extras.fun.key}`)}: ${t(`fun.${extras.fun.key}.${extras.fun.level}`)}` : null,
+        },
       }),
-    [r, forecast, razai, nowStamp, lang, persona, headKey],
+    [r, forecast, razai, nowStamp, lang, persona, headKey, extras],
   )
   return (
     <section className="card space-y-3" aria-labelledby="share-head">

@@ -16,6 +16,7 @@ export const MESSAGE_KEYS = [
   'headlineKal.high', 'headlineKal.mid', 'headlineKal.low', 'headlineKal.none',
   'bringIn', 'razaiDay', 'khidki.open', 'khidki.short', 'khidki.closed', 'wind', 'rain',
   'deadline.ok', 'deadline.impossible', 'feedback.wet', 'pakoray.high', 'pakoray.low',
+  'dhoop', 'dhoop.none', 'razaiNikalna.high', 'razaiNikalna.low', 'chai.high', 'chai.low',
 ]
 
 export const MESSAGES = {
@@ -98,6 +99,12 @@ export const MESSAGES = {
       ],
       'pakoray.high': ['Aaj pakoray banenge, besan nikalo!', 'Aise mausam mein chai ke saath pakoray na hon to kya faida?'],
       'pakoray.low': ['Aaj pakoray nahi, dhoop ka faida uthao.', 'Pakoray kisi aur din — aaj kapray zaroori hain.'],
+      dhoop: ['{time} baje chhat par baith jao, dhoop seko. Phone neeche rakh ke!', 'Dhoop {time} baje sab se achhi hai — chai le kar upar aa jao.'],
+      'dhoop.none': ['Aaj dhoop sekne wali nahi. Shawl odh lo aur andar raho.', 'Aaj dhoop ka intezar mat karo, garam chai bana leti hoon.'],
+      'razaiNikalna.high': ['Pata hai thand hai, magar uth jao beta — naashta thanda ho raha hai.', 'Razai se nikalna mushkil hai, phir bhi school ka waqt nahi badlega.'],
+      'razaiNikalna.low': ['Aaj subah utni thand nahi. Koi bahana nahi chalega!', 'Subah theek hai — jaldi utho, dhoop ka din hai.'],
+      'chai.high': ['Aaj do cup chai banegi, ek tumhare abbu ke liye.', 'Aise mausam mein chai na ho to ghar ghar nahi lagta.'],
+      'chai.low': ['Chai to roz banti hai, aaj ek cup hi kaafi hai.', 'Aaj chai halki rakho, dopahar garam hogi.'],
     },
     anchor: {
       'headline.high': [
@@ -166,6 +173,12 @@ export const MESSAGES = {
       ],
       'pakoray.high': ['Mausam pakoron ke liye nihayat mauzoon hai.', 'Naazireen, aaj shaam pakoron ka imkaan roshan hai.'],
       'pakoray.low': ['Aaj pakoron ka imkaan kam hai.', 'Pakoron ke liye mausam ghair mauzoon hai.'],
+      dhoop: ['Dhoop sekne ka mauzoon tareen waqt {time} hai.', 'Naazireen, {time} ke dauraan dhoop khushgawar rahegi.'],
+      'dhoop.none': ['Aaj dhoop sekne ke imkanaat mehdood hain.', 'Mausmiyat: aaj dhoop ka koi mauzoon waqt mayassar nahi.'],
+      'razaiNikalna.high': ['Subah sardi ki shiddat ke baais razai se nikalna dushwar hoga.', 'Naazireen, subah ki thand ghair mamooli hai. Himmat se kaam lein.'],
+      'razaiNikalna.low': ['Subah ka darja-e-hararat qabil-e-bardasht hai.', 'Aaj razai se bar-waqt nikalne mein koi rukawat nahi.'],
+      'chai.high': ['Aaj chai ki talab mein numayan izafa mutawaqqe hai.', 'Mausam chai ke liye nihayat saazgaar hai.'],
+      'chai.low': ['Chai ki talab maamool ke mutabiq rahegi.', 'Aaj chai ka mayaar mamool par hai.'],
     },
     genz: {
       'headline.high': [
@@ -192,6 +205,12 @@ export const MESSAGES = {
       'feedback.wet': ['Our bad 🙇 andaza miss hua, next time better.', "Okay that's on us. Agli baar accurate, promise."],
       'pakoray.high': ['Pakora weather unlocked 🔓', 'Aaj chai + pakoray = core memory.'],
       'pakoray.low': ['Pakoray? Not today, bestie.', 'Pakora index low. Aaj dhoop ka din hai.'],
+      dhoop: ['{time} baje dhoop sesh — vitamin D farming ☀️', 'Sun is serving {time} baje. Chhat pe chill karo.'],
+      'dhoop.none': ['Dhoop aaj offline hai. Blanket burrito mode.', 'No sun today. Hoodie era.'],
+      'razaiNikalna.high': ['Razai se nikalna = boss level 🥶', 'Subah ki thand chose violence. Stay strong.'],
+      'razaiNikalna.low': ['Subah chill hai, literally nahi. Uth jao.', 'Razai se nikalna easy mode today.'],
+      'chai.high': ['Chai index maxed ☕ second cup is valid.', 'Aaj chai is a personality trait.'],
+      'chai.low': ['Chai normal level. One cup, no drama.', 'Chai? Always. But aaj chill amount.'],
     },
   },
   en: {
@@ -220,6 +239,12 @@ export const MESSAGES = {
       'feedback.wet': ['Oh, still wet? A little more patience — I’ll guess better next time.', 'Sorry beta, the next estimate will be right.'],
       'pakoray.high': ['Pakoras today, get the besan out!', 'What’s the point of this weather without chai and pakoras?'],
       'pakoray.low': ['No pakoras today, use the sunshine.', 'Pakoras another day — today the laundry matters.'],
+      dhoop: ['Sit on the roof at {time} and enjoy the sun. Phone down!', 'The sun is best at {time} — bring your chai upstairs.'],
+      'dhoop.none': ['No sun to sit in today. Wrap a shawl and stay in.', "Don't wait for the sun today, I'll make hot chai."],
+      'razaiNikalna.high': ["I know it's cold, but get up, beta — breakfast is getting cold.", "Leaving the razai is hard, but school time won't change."],
+      'razaiNikalna.low': ['The morning is not that cold. No excuses today!', "Morning is fine — get up early, it's a sunny day."],
+      'chai.high': ["Two cups of chai today, one for your father.", "In weather like this a home isn't a home without chai."],
+      'chai.low': ['Chai happens every day; one cup is enough today.', 'Keep the chai light today, the afternoon will be warm.'],
     },
     anchor: {
       'headline.high': [
@@ -246,6 +271,12 @@ export const MESSAGES = {
       'feedback.wet': ['We regret the inaccurate estimate. A better forecast will follow.', 'The bureau apologises. Your feedback has been recorded.'],
       'pakoray.high': ['The weather is highly suitable for pakoras.', 'Viewers, the prospect of pakoras this evening is bright.'],
       'pakoray.low': ['The likelihood of pakoras today is low.', 'The weather is unsuitable for pakoras.'],
+      dhoop: ['The most suitable time for sitting in the sun is {time}.', 'Viewers, the sun will be pleasant during {time}.'],
+      'dhoop.none': ['Prospects for sitting in the sun are limited today.', 'Met update: no suitable sunshine window today.'],
+      'razaiNikalna.high': ['Due to the morning cold, leaving the quilt will be difficult.', 'Viewers, the morning chill is unusual. Courage is advised.'],
+      'razaiNikalna.low': ['Morning temperatures are tolerable.', 'There is no obstacle to leaving the quilt on time today.'],
+      'chai.high': ['A notable rise in demand for chai is expected today.', 'The weather is highly favourable for chai.'],
+      'chai.low': ['Demand for chai will remain normal.', 'Chai conditions are normal today.'],
     },
     genz: {
       'headline.high': ["Bestie, today's drying arc is lowkey iconic ☀️", 'The sun has main character energy. Hang it all fr.', "Today's sun? 10/10, no notes."],
@@ -268,6 +299,12 @@ export const MESSAGES = {
       'feedback.wet': ['Our bad 🙇 we missed it, next time better.', "Okay that's on us. More accurate next time, promise."],
       'pakoray.high': ['Pakora weather unlocked 🔓', 'Chai + pakoras today = core memory.'],
       'pakoray.low': ['Pakoras? Not today, bestie.', "Pakora index low. It's a sunshine day."],
+      dhoop: ['Sun sesh at {time} — vitamin D farming ☀️', 'The sun is serving at {time}. Chill on the roof.'],
+      'dhoop.none': ['The sun is offline today. Blanket burrito mode.', 'No sun today. Hoodie era.'],
+      'razaiNikalna.high': ['Leaving the razai = boss level 🥶', 'The morning cold chose violence. Stay strong.'],
+      'razaiNikalna.low': ['Morning is chill, not literally. Get up.', 'Leaving the razai is easy mode today.'],
+      'chai.high': ['Chai index maxed ☕ second cup is valid.', 'Today chai is a personality trait.'],
+      'chai.low': ['Chai at normal levels. One cup, no drama.', 'Chai? Always. But a chill amount today.'],
     },
   },
 }

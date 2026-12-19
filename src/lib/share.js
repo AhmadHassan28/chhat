@@ -2,19 +2,14 @@
 // small facts both share formats need. Strings come in through `t`, so this
 // file stays testable without React (CLAUDE.md §3 P0-4).
 
-import { addMinutes, parseLocal, shortDate, weekdayName } from './time.js'
+import { addMinutes, shortDate, spokenTime, weekdayName } from './time.js'
+
+export { spokenTime }
 
 /** Shown on the card and at the end of the forwarded text. Update at deploy. */
 export const APP_URL = 'chhat.vercel.app'
 
 export const BAND_EMOJI = { high: '☀️', mid: '⛅', low: '🌥️', none: '🌧️' }
-
-/** "11:00" → "11", "15:30" → "3:30" (12-hour, as people say it). */
-export function spokenTime(stamp) {
-  const { h, m } = parseLocal(stamp)
-  const h12 = h % 12 === 0 ? 12 : h % 12
-  return m === 0 ? String(h12) : `${h12}:${String(m).padStart(2, '0')}`
-}
 
 /** Day word for the razai line: "Aaj", "Kal" or a weekday name. */
 export function dayWord(dateISO, todayISO, lang, t) {
@@ -42,6 +37,7 @@ export function shareSummary({ report, cityName, razai, todayISO, lang, t, headl
     razaiDay: razai ? dayWord(razai.date, todayISO, lang, t) : null,
     khidki: extras.khidki ?? null,
     fun: extras.fun ?? null,
+    funIcon: extras.funIcon ?? '😋',
     headline,
     personaLabel,
   }
@@ -58,7 +54,7 @@ export function shareText(s, t, url = APP_URL) {
     `🛏️ ${t('share.razai')}: ${s.razaiDay ?? t('share.razaiNone')}`,
   ]
   if (s.khidki) lines.push(`🌫️ ${t('share.khidki')}: ${s.khidki}`)
-  if (s.fun) lines.push(`😋 ${s.fun}`)
+  if (s.fun) lines.push(`${s.funIcon} ${s.fun}`)
   lines.push(`${s.personaLabel}: ${s.headline}`)
   lines.push(url)
   return lines.join('\n')

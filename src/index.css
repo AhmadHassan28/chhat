@@ -238,6 +238,10 @@ dialog.sheet { overscroll-behavior: contain; }
 .score-pop { animation: pop 420ms var(--ease-spring) both; }
 @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
 .bar { transform-origin: bottom; animation: grow 420ms var(--ease-out) both; transition: height 380ms var(--ease-out); }
+/* week score bars grow from the left */
+.bar-x { transform-origin: left; animation: grow-x 520ms var(--ease-out) both; }
+@keyframes grow-x { from { transform: scaleX(0); } }
+
 @utility grid-cols-13 { grid-template-columns: repeat(13, minmax(0, 1fr)); }
 
 /* Persona line cross-fades when the persona changes */

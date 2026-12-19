@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildDayReports, halfHours } from '../src/lib/today.js'
-import { demoForecast } from '../src/lib/api.js'
+import { buildDayReports, dayExtras, halfHours } from '../src/lib/today.js'
+import { demoAir, demoForecast } from '../src/lib/api.js'
 import { translate } from '../src/lib/i18n.js'
 
 describe('buildDayReports', () => {
@@ -34,5 +34,25 @@ describe('halfHours + i18n interpolation', () => {
     expect(translate('ur', 'fabric.until', { time: '1:10' })).toBe('1:10 tak')
     expect(translate('en', 'fabric.until', { time: '1:10' })).toBe('by 1:10')
     expect(translate('ur', 'fabric.until')).toBe('{time} tak')
+  })
+})
+
+describe('dayExtras on the real Lahore snapshot', () => {
+  const at = new Date('2026-12-19T05:00:00Z')
+  const f = demoForecast(at)
+  const air = demoAir(at)
+  const x = dayExtras(f, air, '2026-12-19')
+  it('keeps windows shut in December smog and names the least bad hours', () => {
+    expect(x.vent.verdict).toBe('closed')
+    expect(x.vent.aqi).toBeGreaterThan(150)
+    expect(x.vent.start < x.vent.end).toBe(true)
+  })
+  it('finds a midday sun window and no dupatta alert on a calm day', () => {
+    expect(x.sun.start >= '2026-12-19T10:00' && x.sun.end <= '2026-12-19T15:00').toBe(true)
+    expect(x.wind).toBeNull()
+    expect(['pakoray', 'razaiNikalna', 'chai']).toContain(x.fun.key)
+  })
+  it('works without air data', () => {
+    expect(dayExtras(f, null, '2026-12-19').vent).toBeNull()
   })
 })

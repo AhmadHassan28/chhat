@@ -27,6 +27,8 @@ export const MoonIcon = I(<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z
 export const WindIcon = I(<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7" />)
 export const DropIcon = I(<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z" />)
 export const ClockIcon = I(<><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>)
+export const WindowIcon = I(<><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M12 3v18M4 12h16" /></>)
+export const CrownIcon = I(<path d="M4 18h16M5 15l-1.5-8 5 4L12 5l3.5 6 5-4L19 15z" />)
 export const RefreshIcon = I(<><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5" /><path d="M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.5l1.7-2" /><path d="M20 20v-4.5h-4.5" /></>)
 
 export const FABRIC_ICONS = { halke: ShirtIcon, mota: KameezIcon, jeans: JeansIcon, kambal: BlanketIcon }

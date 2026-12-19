@@ -22,6 +22,18 @@ export function formatTime(iso) {
   return formatClock(h, m)
 }
 
+/** "11:00" → "11", "15:30" → "3:30" — the way people say it. */
+export function spokenTime(stamp) {
+  const { h, m } = parseLocal(stamp)
+  const h12 = h % 12 === 0 ? 12 : h % 12
+  return m === 0 ? String(h12) : `${h12}:${String(m).padStart(2, '0')}`
+}
+
+/** Two stamps → "1–3" or "11:30–1:30". */
+export function spokenRange(from, to) {
+  return `${spokenTime(from)}–${spokenTime(to)}`
+}
+
 /** Decimal hours (e.g. 15.5) → "3:30" */
 export function formatDecimalHour(x) {
   let h = Math.floor(x)

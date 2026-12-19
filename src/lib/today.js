@@ -1,5 +1,7 @@
 // Which day the Today card shows, and small formatting helpers (pure).
 import { dayLaundryReport } from './drying.js'
+import { bestSunHours, bestVentilationHours, windAlert } from './windows.js'
+import { funIndexes, funOfTheDay } from './fun.js'
 import { partsInTz, toMinutes } from './time.js'
 
 /**
@@ -28,4 +30,19 @@ export function halfHours(h) {
   const r = Math.max(0.5, Math.round(h * 2) / 2)
   const whole = Math.floor(r)
   return `${whole || ''}${r % 1 ? '½' : ''}`
+}
+
+/**
+ * The small decisions for one date, all pure: khidki (AQI), dhoop, dupatta
+ * (wind) and the fun line. `air` may be null (no air data → no khidki).
+ */
+export function dayExtras(forecast, air, date) {
+  const day = forecast.days.find((d) => d.date === date)
+  const fun = day ? funOfTheDay(funIndexes(forecast.hours, day), date) : null
+  return {
+    vent: air?.hours ? bestVentilationHours(air.hours, forecast.hours, date) : null,
+    sun: bestSunHours(forecast.hours, date),
+    wind: windAlert(forecast.hours, date),
+    fun,
+  }
 }

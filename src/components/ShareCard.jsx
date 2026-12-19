@@ -188,7 +188,7 @@ function ShareArt({ ref, s, t }) {
       <ul className="mx-5 mt-2.5 space-y-1.5">
         <Row icon="🛏️" label={t('share.razai')} value={s.razaiDay ?? t('share.razaiNone')} />
         {s.khidki && <Row icon="🌫️" label={t('share.khidki')} value={s.khidki} />}
-        {s.fun && <Row icon="😋" value={s.fun} />}
+        {s.fun && <Row icon={s.funIcon} value={s.fun} />}
       </ul>
       </div>
 
