@@ -31,8 +31,11 @@ Tick each one. If something fails, note the phone + browser.
 - [ ] Turn on airplane mode → reopen the app → it still opens (cached / demo)
 - [ ] Paste the link in a WhatsApp chat → preview card with the blue image shows
 
+- [ ] Landing: scroll slowly through "Card ke andar kya hai?" → card tilts, opens into 5 layers, labels appear, closes; caption always readable
+- [ ] Landing: scroll the 3D rooftop story to the end → smooth, no freeze; night city shows; the button works
+
 **iPhone Safari**
-- [ ] Open the link → Landing → Today
+- [ ] Open the link → Landing (exploded view + 3D story scroll smoothly) → Today
 - [ ] "Share karo" → share sheet *or* download + "WhatsApp Status par lagao" hint
 - [ ] Copy text works
 - [ ] Share → "Add to Home Screen" → icon is the blue clothesline icon

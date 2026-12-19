@@ -9,6 +9,7 @@
 | Sun 10 AM – 1 PM | 9 Landing + Science, 10 Feedback + accuracy | 9 ✅ 10 ✅ |
 | Sun 1 – 3 PM | Rooftop test + Prompt 11 Replay (only if time) | 11 ✅ |
 | Sun 3 – 7 PM | 12 Final QA + phone tests | 12 ✅ (cloud) · phone tests baaqi |
+| Sat–Sun (extra) | Design: scroll story, 3D rooftop (three.js), exploded view of the card | ✅ live |
 | Sun 7 – 8 PM | Submit ✅ | |
 
 Full prompt texts: see the original plan. Each prompt maps to sections of CLAUDE.md.
