@@ -11,10 +11,10 @@ export default function Header() {
         <a
           href="#landing"
           aria-label="Chhat — home"
-          className="tap -ml-1 flex items-center px-1 font-script text-[2.1rem] leading-none text-neel transition-transform duration-[var(--dur-ui)] ease-[var(--ease-spring)] active:scale-95"
+          className="tap -ml-1 flex items-center px-1 font-script text-[1.85rem] leading-none text-neel transition-transform duration-[var(--dur-ui)] ease-[var(--ease-spring)] active:scale-95"
         >
           {t('app.name')}
-          <span className="ml-1 mt-2 size-2.5 rounded-full bg-dhoop" aria-hidden="true" />
+          <span className="ml-1 mt-2 size-2.5 shrink-0 rounded-full bg-dhoop" aria-hidden="true" />
         </a>
         <div className="flex items-center gap-2">
           <PersonaSwitch />
@@ -22,18 +22,9 @@ export default function Header() {
             type="button"
             onClick={toggleLang}
             aria-label={t('lang.toggleLabel')}
-            className="tap flex items-center gap-1 rounded-full bg-paper/90 p-1 text-sm font-bold shadow-[var(--shadow-card)] ring-1 ring-ink/10"
+            className="tap grid place-items-center rounded-full bg-ink px-3 text-sm font-extrabold text-paper shadow-[var(--shadow-card)] transition-transform active:scale-95"
           >
-            {['ur', 'en'].map((l) => (
-              <span
-                key={l}
-                className={`rounded-full px-3 py-1.5 transition-colors duration-[var(--dur-ui)] ease-[var(--ease-out)] ${
-                  lang === l ? 'bg-ink text-paper' : 'text-ink-soft'
-                }`}
-              >
-                {l === 'ur' ? 'Urdu' : 'Eng'}
-              </span>
-            ))}
+            {lang === 'ur' ? 'EN' : 'UR'}
           </button>
         </div>
       </div>

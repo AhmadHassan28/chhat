@@ -1,6 +1,7 @@
 import { LangProvider } from './lib/i18n.js'
 import { useHashRoute } from './lib/router.js'
 import { DataProvider } from './state/DataContext.jsx'
+import { PersonaProvider } from './state/PersonaContext.jsx'
 import Header from './components/Header.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import Footer from './components/Footer.jsx'
@@ -30,9 +31,11 @@ function Shell() {
 export default function App() {
   return (
     <LangProvider>
-      <DataProvider>
-        <Shell />
-      </DataProvider>
+      <PersonaProvider>
+        <DataProvider>
+          <Shell />
+        </DataProvider>
+      </PersonaProvider>
     </LangProvider>
   )
 }

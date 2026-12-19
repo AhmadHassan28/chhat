@@ -232,3 +232,7 @@ dialog.sheet { overscroll-behavior: contain; }
 @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
 .bar { transform-origin: bottom; animation: grow 420ms var(--ease-out) both; transition: height 380ms var(--ease-out); }
 @utility grid-cols-13 { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+
+/* Persona line cross-fades when the persona changes */
+@keyframes swap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.persona-swap { animation: swap-in 260ms var(--ease-out) both; }

@@ -9,7 +9,10 @@ import DemoBadge from '../components/DemoBadge.jsx'
 import ScoreRing from '../components/ScoreRing.jsx'
 import FabricRow from '../components/FabricRow.jsx'
 import HourStrip from '../components/HourStrip.jsx'
-import { REASON_ICONS, RefreshIcon } from '../components/Icons.jsx'
+import { RainIcon, REASON_ICONS, RefreshIcon } from '../components/Icons.jsx'
+import AlertCard from '../components/AlertCard.jsx'
+import { usePersona } from '../state/PersonaContext.jsx'
+import { PERSONA_EMOJI } from '../lib/personas.js'
 
 export default function Today() {
   const { t } = useI18n()
@@ -42,6 +45,9 @@ export default function Today() {
 
 function TodayContent({ r, which, nowStamp }) {
   const { t } = useI18n()
+  const { say, persona } = usePersona()
+  const headKey = `${which === 'kal' ? 'headlineKal' : 'headline'}.${r.band}`
+  const bringTime = formatTime(r.bringInBy)
 
   return (
     <div className="space-y-4">
@@ -56,9 +62,15 @@ function TodayContent({ r, which, nowStamp }) {
             </p>
           </div>
         </div>
-        <h2 id="score-head" className="text-[1.35rem] leading-snug font-extrabold tracking-tight">
-          {t(`headline.${r.band}`)}
-        </h2>
+        <figure key={persona} className="persona-swap">
+          <figcaption className="flex items-center gap-1.5 text-sm font-bold text-ink-soft">
+            <span aria-hidden="true">{PERSONA_EMOJI[persona]}</span>
+            {t(`persona.says.${persona}`)}
+          </figcaption>
+          <h2 id="score-head" className="mt-1 text-[1.35rem] leading-snug font-extrabold tracking-tight">
+            {say(headKey, { date: r.date })}
+          </h2>
+        </figure>
 
         {r.bestWindow ? (
           <div className="grid grid-cols-2 gap-2">
@@ -67,6 +79,11 @@ function TodayContent({ r, which, nowStamp }) {
           </div>
         ) : (
           <p className="rounded-2xl bg-ink/[0.05] px-4 py-3 text-sm font-bold">{t('plan.noWindow')}</p>
+        )}
+        {r.bestWindow && !r.rainCapped && (
+          <p key={persona + 'b'} className="persona-swap text-sm leading-snug font-semibold text-ink-soft">
+            {say('bringIn', { date: r.date, vars: { time: bringTime } })}
+          </p>
         )}
 
         <ul className="flex flex-wrap gap-2" aria-label={t('reasons.title')}>
@@ -87,6 +104,12 @@ function TodayContent({ r, which, nowStamp }) {
           })}
         </ul>
       </section>
+
+      {r.rainCapped && (
+        <AlertCard icon={RainIcon} title={t('alert.rain')}>
+          <span key={persona} className="persona-swap block">{say('rain', { date: r.date, vars: { time: bringTime } })}</span>
+        </AlertCard>
+      )}
 
       {/* Per fabric */}
       <section className="card" aria-labelledby="fabrics-head">
