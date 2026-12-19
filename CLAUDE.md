@@ -176,7 +176,9 @@ AirQuality = { isDemo, hours: [{ time, pm25, aqi }] }
 ```
 if rainProb >= 50 or rain > 0.1      → rate 0, reason "baarish ka khatra"
 base = et0 (mm/h)
-if et0 missing: base = 0.6 * vpd_kPa * (1 + 0.15 * wind_ms) + 0.0015 * radiation_Wm2
+if et0 missing: base = 0.02 * vpd_kPa * (1 + 0.15 * wind_ms) + 0.00055 * radiation_Wm2
+  (coefficients fitted to real Open-Meteo ET0, Lahore Dec 2026; the first
+   draft 0.6 / 0.0015 was ~5x too large)
 penalties (multiply):
   night (isDay = 0)                   × 0.35   reason "raat"
   rh >= 90                            × 0.20   reason "nami bohot zyada"
@@ -185,11 +187,15 @@ positive reasons for chips: radiation>400 "dhoop tez", wind 8–30 km/h "hawa ac
 ```
 (Convert wind km/h → m/s by /3.6.)
 
+**Timing:** Open-Meteo hourly ET0 / radiation / rain describe the *preceding* hour
+(the 13:00 row = 12:00–13:00; verified: sunset 17:02 but the 17:00 row has sun).
+The engine treats every row as the interval [time − 1 h, time).
+
 ### 5.2 Fabrics (top-of-file constants, mm-equivalent water to evaporate)
 ```
-halke 0.45 | mota 0.75 | jeans 1.10 | kambal 2.20
+halke 0.62 | mota 0.80 | jeans 1.00 | kambal 2.00   (calibrated, Prompt 2)
 ```
-Calibrate so a sunny dry Lahore winter day starting 11:00 gives: halke ~2–3 h, jeans ~4–5 h, kambal needs most of the day or two days. Effective requirement = constant × device multiplier (§3 P1-5).
+Calibrated on real Lahore data (19 Dec 2026, hung 11:00): halke 2.3 h, mota 3.1 h, jeans 4.7 h, kambal finishes next day. Re-tune with the Sunday rooftop test. Effective requirement = constant × device multiplier (§3 P1-5).
 
 ### 5.3 Functions
 - `simulateDrying(hours, startTime, fabric, multipliers)` → `{ finishTime | null, hoursNeeded, interruptedByRain }` by accumulating hourly rates (partial hours interpolated).

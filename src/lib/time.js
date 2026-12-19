@@ -69,3 +69,24 @@ export function currentHourIndex(hours, timezone, at = new Date()) {
   const i = hours.findIndex((x) => x.time === stamp)
   return i === -1 ? 0 : i
 }
+
+// ── Minute arithmetic on naive local stamps ("YYYY-MM-DDTHH:MM") ──────
+// We never go through the device timezone: stamps are Pakistan wall-clock.
+
+/** "2026-12-20T15:30" → minutes since 1970-01-01T00:00 (naive, as if UTC). */
+export function toMinutes(stamp) {
+  const [date, time = '00:00'] = String(stamp).split('T')
+  const [y, mo, d] = date.split('-').map(Number)
+  const [h, m] = time.split(':').map(Number)
+  return Date.UTC(y, mo - 1, d, h || 0, m || 0) / 60000
+}
+
+/** Inverse of toMinutes, rounded to the nearest minute. */
+export function fromMinutes(min) {
+  return new Date(Math.round(min) * 60000).toISOString().slice(0, 16)
+}
+
+/** Add minutes to a stamp. */
+export function addMinutes(stamp, n) {
+  return fromMinutes(toMinutes(stamp) + n)
+}
