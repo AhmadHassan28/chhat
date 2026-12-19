@@ -10,8 +10,8 @@ import Sheet from './Sheet.jsx'
 // iPhone Safari only opens the share sheet if navigator.share() runs straight
 // from the tap, with no slow work in between.
 
-const W = 360
-const H = 640
+export const W = 360
+export const H = 640
 const PREVIEW = 0.6
 
 const BAND_FILL = { high: 'bg-sabz', mid: 'bg-narangi', low: 'bg-mirch', none: 'bg-dhund' }
@@ -33,13 +33,31 @@ export default function ShareCard({ summary, onToast }) {
 
 function ShareSheet({ summary, onClose, onToast }) {
   const { t } = useI18n()
+  return (
+    <ShareImageSheet
+      fileName={shareFileName(summary.city, summary.date)}
+      shareText={`${summary.city} · ${summary.dateLabel}`}
+      onClose={onClose}
+      onToast={onToast}
+      renderArt={(ref) => <ShareArt ref={ref} s={summary} t={t} />}
+    />
+  )
+}
+
+/**
+ * Generic 9:16 image sheet: renders `renderArt(ref)` at 360×640, makes the
+ * PNG on open, then shares it (or downloads with a hint). Used by the daily
+ * card and the Pakistan ranking card.
+ */
+export function ShareImageSheet({ fileName, shareText, onClose, onToast, renderArt }) {
+  const { t } = useI18n()
   const artRef = useRef(null)
   const [file, setFile] = useState(null)
   const [state, setState] = useState('making') // making | ready | failed
 
   useEffect(() => {
     let alive = true
-    makePng(artRef.current, shareFileName(summary.city, summary.date))
+    makePng(artRef.current, fileName)
       .then((f) => {
         if (!alive) return
         setFile(f)
@@ -49,13 +67,13 @@ function ShareSheet({ summary, onClose, onToast }) {
     return () => {
       alive = false
     }
-  }, [summary])
+  }, [fileName])
 
   const send = useCallback(async () => {
     if (!file) return
     if (canShareFile(navigator, file)) {
       try {
-        await navigator.share({ files: [file], title: 'Chhat', text: `${summary.city} · ${summary.dateLabel}` })
+        await navigator.share({ files: [file], title: 'Chhat', text: shareText })
         return
       } catch (e) {
         if (e?.name === 'AbortError') return // user closed the share sheet
@@ -63,7 +81,7 @@ function ShareSheet({ summary, onClose, onToast }) {
     }
     download(file)
     onToast(t('share.downloaded'))
-  }, [file, summary, onToast, t])
+  }, [file, shareText, onToast, t])
 
   return (
     <Sheet
@@ -82,7 +100,7 @@ function ShareSheet({ summary, onClose, onToast }) {
         style={{ width: W * PREVIEW, height: H * PREVIEW }}
       >
         <div style={{ transform: `scale(${PREVIEW})`, transformOrigin: '0 0', width: W, height: H }}>
-          <ShareArt ref={artRef} s={summary} t={t} />
+          {renderArt(artRef)}
         </div>
       </div>
       <p className="mt-3 text-center text-sm text-ink-soft" aria-live="polite">
