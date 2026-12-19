@@ -1,6 +1,6 @@
 # Chhat — feature test report
 
-Automated end-to-end run of `e2e/features.cjs` (Playwright, Chromium, 360×780 phone) against **http://localhost:4179** on 2026-12-19T17:27:15.790Z.
+Automated end-to-end run of `e2e/features.cjs` (Playwright, Chromium, 360×780 phone) against **https://chhat-kappa.vercel.app** on 2026-12-19T17:31:06.105Z.
 
 **Result: 37/37 passed.**
 
@@ -48,7 +48,7 @@ Weather comes from the bundled Lahore snapshot (so results are repeatable), with
 
 ## Console errors during the run
 
-- `TypeError: Failed to fetch dynamically imported module: http://localhost:4179/assets/ReplayScene-BjEjeuNO.js`
+- `TypeError: Failed to fetch dynamically imported module: https://chhat-kappa.vercel.app/assets/ReplayScene-BjEjeuNO.js`
 
 D4 blocks the Replay file on purpose, so that error is expected.
 
