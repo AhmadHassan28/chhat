@@ -90,3 +90,14 @@ export function fromMinutes(min) {
 export function addMinutes(stamp, n) {
   return fromMinutes(toMinutes(stamp) + n)
 }
+
+/** "11:30" if same day as `nowStamp`, "kal 11:30" next day, "Mangal 11:30" later. */
+export function relativeLabel(stamp, nowStamp, lang = 'ur', kalWord = lang === 'en' ? 'tomorrow' : 'kal') {
+  const d = stamp.slice(0, 10)
+  const today = nowStamp.slice(0, 10)
+  const time = formatTime(stamp)
+  if (d === today) return time
+  const diff = Math.round((toMinutes(`${d}T00:00`) - toMinutes(`${today}T00:00`)) / 1440)
+  if (diff === 1) return `${kalWord} ${time}`
+  return `${weekdayName(d, lang)} ${time}`
+}

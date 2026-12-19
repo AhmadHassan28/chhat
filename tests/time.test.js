@@ -39,3 +39,13 @@ describe('i18n', () => {
     expect(translate('en', 'missing.key')).toBe('missing.key')
   })
 })
+
+import { relativeLabel } from '../src/lib/time.js'
+describe('relativeLabel', () => {
+  it('says time, kal, or weekday', () => {
+    expect(relativeLabel('2026-12-20T11:30', '2026-12-20T09:00')).toBe('11:30')
+    expect(relativeLabel('2026-12-21T08:00', '2026-12-20T09:00')).toBe('kal 8:00')
+    expect(relativeLabel('2026-12-22T08:00', '2026-12-20T09:00')).toBe('Mangal 8:00')
+    expect(relativeLabel('2026-12-21T08:00', '2026-12-20T09:00', 'en')).toBe('tomorrow 8:00')
+  })
+})

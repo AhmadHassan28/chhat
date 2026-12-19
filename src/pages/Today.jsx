@@ -11,6 +11,7 @@ import FabricRow from '../components/FabricRow.jsx'
 import HourStrip from '../components/HourStrip.jsx'
 import { RainIcon, REASON_ICONS, RefreshIcon } from '../components/Icons.jsx'
 import AlertCard from '../components/AlertCard.jsx'
+import DeadlinePlanner from '../components/DeadlinePlanner.jsx'
 import { usePersona } from '../state/PersonaContext.jsx'
 import { PERSONA_EMOJI } from '../lib/personas.js'
 
@@ -45,6 +46,7 @@ export default function Today() {
 
 function TodayContent({ r, which, nowStamp }) {
   const { t } = useI18n()
+  const forecastHours = useData().forecast.hours
   const { say, persona } = usePersona()
   const headKey = `${which === 'kal' ? 'headlineKal' : 'headline'}.${r.band}`
   const bringTime = formatTime(r.bringInBy)
@@ -110,6 +112,8 @@ function TodayContent({ r, which, nowStamp }) {
           <span key={persona} className="persona-swap block">{say('rain', { date: r.date, vars: { time: bringTime } })}</span>
         </AlertCard>
       )}
+
+      <DeadlinePlanner hours={forecastHours} nowStamp={nowStamp} />
 
       {/* Per fabric */}
       <section className="card" aria-labelledby="fabrics-head">
