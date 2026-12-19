@@ -1,12 +1,16 @@
 import Clothesline from './Clothesline.jsx'
 import PersonaSwitch from './PersonaSwitch.jsx'
 import { useI18n } from '../lib/i18n.js'
+import { readPref } from '../lib/prefs.js'
+import { reducedMotion, startDupattaGame } from './DupattaGame.jsx'
+import { useState } from 'react'
 
 export default function Header() {
   const { t, lang, toggleLang } = useI18n()
   return (
     <header className="relative pt-[env(safe-area-inset-top)]">
       <Clothesline className="absolute inset-x-0 top-0 h-[96px] w-full" />
+      <DupattaTrigger />
       <div className="relative mx-auto flex max-w-md items-center justify-between gap-3 px-4 pt-[86px] pb-1">
         <a
           href="#landing"
@@ -29,5 +33,27 @@ export default function Header() {
         </div>
       </div>
     </header>
+  )
+}
+
+// The header dupatta is a secret button: tap it and the wind takes it.
+// A small dot invites the first tap; gone once the game has been played.
+function DupattaTrigger() {
+  const { t } = useI18n()
+  const [still] = useState(reducedMotion)
+  const [fresh, setFresh] = useState(() => !readPref('dupatta.played', false))
+  if (still) return null
+  return (
+    <button
+      type="button"
+      aria-label={t('dupatta.label')}
+      onClick={() => {
+        setFresh(false)
+        startDupattaGame()
+      }}
+      className="dupatta-hit absolute top-0 left-[57%] z-10 h-[78px] w-[14%] min-w-11 rounded-2xl focus-visible:outline-4"
+    >
+      {fresh && <span className="hint-dot absolute top-[46px] right-0 size-3 rounded-full bg-neel ring-2 ring-paper" aria-hidden="true" />}
+    </button>
   )
 }

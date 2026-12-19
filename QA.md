@@ -34,10 +34,16 @@ Tick each one. If something fails, note the phone + browser.
 - [ ] Landing: scroll slowly through "Card ke andar kya hai?" → card tilts, opens into 5 layers, labels appear, closes; caption always readable
 - [ ] Landing: scroll the 3D rooftop story to the end → smooth, no freeze; night city shows; the button works
 
+- [ ] Aaj: "Utaarne ka reminder lagao" → calendar file opens → event "Kapre utaaro" at the Utaaro time
+- [ ] Aaj: "🔊 Suno" (only shows if the phone has a suitable voice) → reads the headline; tap again stops
+- [ ] Tap the dupatta in the header → it flies; tap it → "Shabash!"; let one go → "padosi ki chhat" message
+- [ ] Hafta: the row of suns (☀️/☁️) matches the 7 days below
+
 **iPhone Safari**
 - [ ] Open the link → Landing (exploded view + 3D story scroll smoothly) → Today
 - [ ] "Share karo" → share sheet *or* download + "WhatsApp Status par lagao" hint
 - [ ] Copy text works
+- [ ] Reminder: "Add to Calendar" screen appears and the event saves
 - [ ] Share → "Add to Home Screen" → icon is the blue clothesline icon
 
 **Second phone / a friend**

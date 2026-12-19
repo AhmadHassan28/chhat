@@ -44,9 +44,8 @@ export default function Science() {
           <p className="mt-3 text-sm leading-relaxed opacity-85">{t('sci.formula.body')}</p>
         </section>
 
-        <section className="card" aria-labelledby="rules-head">
-          <h2 id="rules-head" className="text-lg font-extrabold">{t('sci.rules.title')}</h2>
-          <ul className="mt-2 space-y-2.5">
+        <Fold title={t('sci.rules.title')} teaser={rules.map(([icon]) => icon).join(' ')}>
+          <ul className="space-y-2.5">
             {rules.map(([icon, text]) => (
               <li key={icon} className="flex gap-3 text-sm leading-relaxed">
                 <span aria-hidden="true" className="w-6 shrink-0 text-center text-lg leading-6">{icon}</span>
@@ -54,16 +53,14 @@ export default function Science() {
               </li>
             ))}
           </ul>
-        </section>
+        </Fold>
 
-        <section className="card" aria-labelledby="score-head">
-          <h2 id="score-head" className="text-lg font-extrabold">{t('sci.score.title')}</h2>
-          <p className="mt-1 text-sm leading-relaxed">{t('sci.score.body', { g: D_GOOD })}</p>
-        </section>
+        <Fold title={t('sci.score.title')} teaser="0 – 10">
+          <p className="text-sm leading-relaxed">{t('sci.score.body', { g: D_GOOD })}</p>
+        </Fold>
 
-        <section className="card" aria-labelledby="fabric-head">
-          <h2 id="fabric-head" className="text-lg font-extrabold">{t('sci.fabric.title')}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t('sci.fabric.body')}</p>
+        <Fold title={t('sci.fabric.title')} teaser={FABRIC_ORDER.map((f) => `${t(`fabric.${f}`)} ${FABRICS[f].toFixed(2)}`).join(' · ')}>
+          <p className="text-sm leading-relaxed text-ink-soft">{t('sci.fabric.body')}</p>
           <table className="mt-3 w-full text-left text-sm">
             <thead className="text-xs text-ink-soft">
               <tr>
@@ -84,12 +81,11 @@ export default function Science() {
               ))}
             </tbody>
           </table>
-        </section>
+        </Fold>
 
-        <section className="card-quiet" aria-labelledby="time-head">
-          <h2 id="time-head" className="font-extrabold">{t('sci.time.title')}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t('sci.time.body')}</p>
-        </section>
+        <Fold title={t('sci.time.title')} quiet>
+          <p className="text-sm leading-relaxed text-ink-soft">{t('sci.time.body')}</p>
+        </Fold>
 
         <RooftopTests />
 
@@ -210,5 +206,24 @@ function MyAccuracy() {
         </button>
       )}
     </section>
+  )
+}
+
+// A section that opens on tap: the title (and a one-line teaser) stays
+// visible, the detail waits. Native <details>, so it works without JS too.
+function Fold({ title, teaser, quiet = false, children }) {
+  return (
+    <details className={`fold group ${quiet ? 'card-quiet' : 'card'}`}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <div className="min-w-0">
+          <h2 className="text-lg leading-tight font-extrabold">{title}</h2>
+          {teaser && <p className="mt-0.5 truncate text-sm font-semibold text-ink-soft">{teaser}</p>}
+        </div>
+        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-neel-soft text-neel transition-transform duration-[var(--dur-ui)] group-open:rotate-180">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
+      </summary>
+      <div className="fold-body mt-3">{children}</div>
+    </details>
   )
 }

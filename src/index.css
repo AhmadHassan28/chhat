@@ -71,7 +71,7 @@ body {
 ::selection { background: var(--color-dhoop); color: var(--color-ink); }
 
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
-p { text-wrap: pretty; }
+p { text-wrap-style: pretty; }
 
 /* ── Building blocks ──────────────────────────────────────────── */
 
@@ -372,3 +372,13 @@ dialog.sheet { overscroll-behavior: contain; }
 .xv-cap { opacity: var(--v, 0); transform: translateY(calc((1 - var(--v, 0)) * 6px)); }
 .xv-cta { opacity: var(--cap3, 0); transform: translateY(calc((1 - var(--cap3, 0)) * 10px)); pointer-events: none; }
 .xv-stage[data-end="1"] .xv-cta { pointer-events: auto; }
+
+/* ── Dupatta pakdo (DupattaGame.jsx) ── */
+html[data-dupatta="away"] .cloth-3 { opacity: 0; transition: opacity var(--dur-fast); }
+.hint-dot { animation: hint-pulse 1.6s var(--ease-out) infinite; }
+@keyframes hint-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .hint-dot { animation: none; } }
+.sun-pop { display: inline-block; animation: sun-pop var(--dur-enter) var(--ease-spring) both; }
+@keyframes sun-pop { from { opacity: 0; transform: scale(.4) rotate(-30deg); } }
+.fold[open] .fold-body { animation: fold-in var(--dur-ui) var(--ease-out) both; }
+@keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }

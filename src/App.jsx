@@ -6,6 +6,7 @@ import { FeedbackProvider } from './state/FeedbackContext.jsx'
 import Header from './components/Header.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import Footer from './components/Footer.jsx'
+import DupattaGame from './components/DupattaGame.jsx'
 import Landing from './pages/Landing.jsx'
 import Today from './pages/Today.jsx'
 import Week from './pages/Week.jsx'
@@ -25,6 +26,7 @@ function Shell() {
       </main>
       <Footer />
       <BottomNav route={route} />
+      <DupattaGame />
     </>
   )
 }

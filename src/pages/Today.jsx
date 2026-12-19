@@ -1,4 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
+import SpeakButton from '../components/SpeakButton.jsx'
+import ReminderButton from '../components/ReminderButton.jsx'
 import { useI18n } from '../lib/i18n.js'
 import { useData } from '../state/DataContext.jsx'
 import { buildDayReports, dayExtras } from '../lib/today.js'
@@ -78,7 +80,12 @@ function TodayContent({ r, which, nowStamp }) {
 
   return (
     <div className="space-y-4">
-      <Hero r={r} headKey={headKey} onShare={() => setShareOpen(true)} />
+      <Hero
+        r={r}
+        headKey={headKey}
+        onShare={() => setShareOpen(true)}
+        remind={nowStamp < r.bringInBy && r.bestWindow ? { city: forecast.location.name, timezone: forecast.location.timezone, onDone: showToast } : null}
+      />
       <FeedbackPrompt nowStamp={nowStamp} />
 
       {r.rainCapped && (
@@ -146,9 +153,12 @@ function TodayContent({ r, which, nowStamp }) {
   )
 }
 
+const HERO_PILL =
+  'tap inline-flex items-center gap-1.5 rounded-full whitespace-nowrap bg-paper/12 px-3 text-sm font-bold ring-1 ring-paper/25 transition-colors hover:bg-paper/20'
+
 // The hero is the rooftop sky: neel panel, the Dhoop-meter, the persona's
 // verdict, when to hang and when to bring in, and a jaali parapet below.
-function Hero({ r, headKey, onShare }) {
+function Hero({ r, headKey, onShare, remind }) {
   const { t } = useI18n()
   const { say, persona } = usePersona()
   const bringTime = formatTime(r.bringInBy)
@@ -160,14 +170,13 @@ function Hero({ r, headKey, onShare }) {
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-paper/75">{t('score.label')} {r.score}/10</p>
             <p className="mt-0.5 text-[1.65rem] leading-[1.05] font-extrabold tracking-tight">{t(`band.${r.band}`)}</p>
-            <button
-              type="button"
-              onClick={onShare}
-              className="tap mt-3 -ml-1 inline-flex items-center gap-1.5 rounded-full whitespace-nowrap bg-paper/12 px-3 text-sm font-bold ring-1 ring-paper/25 transition-colors hover:bg-paper/20"
-            >
-              <ShareIcon size={16} />
-              {t('hero.share')}
-            </button>
+            <div className="mt-3 -ml-1 flex flex-wrap gap-2">
+              <button type="button" onClick={onShare} className={HERO_PILL}>
+                <ShareIcon size={16} />
+                {t('hero.share')}
+              </button>
+              <SpeakButton text={say(headKey, { date: r.date })} className={HERO_PILL} />
+            </div>
           </div>
         </div>
 
@@ -189,10 +198,14 @@ function Hero({ r, headKey, onShare }) {
         ) : (
           <p className="rounded-2xl bg-paper/12 px-4 py-3 text-sm font-bold">{t('plan.noWindow')}</p>
         )}
-        {r.bestWindow && !r.rainCapped && (
-          <p key={persona + 'b'} className="persona-swap text-sm leading-snug font-semibold text-paper/80">
-            {say('bringIn', { date: r.date, vars: { time: bringTime } })}
-          </p>
+        {remind && (
+          <ReminderButton
+            at={r.bringInBy}
+            city={remind.city}
+            timezone={remind.timezone}
+            onDone={remind.onDone}
+            className="tap flex w-full items-center justify-center gap-2 rounded-2xl bg-paper/12 px-4 text-sm font-extrabold ring-1 ring-paper/25 transition-colors hover:bg-paper/20 active:scale-[0.98]"
+          />
         )}
 
         <ul className="flex flex-wrap gap-2" aria-label={t('reasons.title')}>

@@ -156,7 +156,7 @@ function StoryLive({ big }) {
   }, [])
 
   return (
-    <section ref={wrap} className="story relative -mx-4 h-[520svh]" aria-labelledby="story-head">
+    <section ref={wrap} className="story relative -mx-4 h-[440svh]" aria-labelledby="story-head">
       <h2 id="story-head" className="sr-only">{t('story.title')}</h2>
       <div ref={scene} className="story-scene sticky top-2 mx-auto h-[calc(100svh-6.5rem)] max-h-[760px] min-h-[500px] px-3">
         <div className="story-stage relative h-full overflow-hidden rounded-[30px] shadow-[0_24px_50px_-28px_rgb(14_26_107/0.6)]">

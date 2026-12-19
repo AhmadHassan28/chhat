@@ -13,10 +13,12 @@
 1. **Landing** — "Mausam nahi, ghar ke faisle." Scroll: the Dhulai card opens into its 5 layers (data → science → kapre → awaaz → score).
 2. Keep scrolling: the **3D rooftop day** — fog at 7 AM, the sun becomes the Dhoop-meter, clothes dry, evening smog, night over the city, the big number.
 3. **Aaj** — score ring, "Daalo 11:00 · Utaaro 3:30 se pehle", per-fabric times, hour strip, Replay of the day.
-4. Switch persona: 👩‍👧 Ammi → 📺 Anchor → 😎 Gen Z (headline changes).
+4. Switch persona: 👩‍👧 Ammi → 📺 Anchor → 😎 Gen Z (headline changes). Tap 🔊 Suno to hear it; tap 📅 for a bring-in reminder in the phone's calendar.
 5. **Kab tak chahiye?** — "Kal subah 8 baje uniform" → exact time to wash.
 6. **Share karo** → WhatsApp Status image; "Family group ke liye copy karo".
-7. **Pakistan** — 20-city map and champion city. **Kaise?** — the science + accuracy.
+7. **Hafta** — a row of suns: good laundry days this week + the razai day 👑.
+8. Easter egg: tap the dupatta on the header clothesline — the wind takes it, catch it!
+9. **Pakistan** — 20-city map and champion city. **Kaise?** — the science + accuracy.
 
 ## Points to say (judging criteria)
 

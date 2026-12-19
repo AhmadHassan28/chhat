@@ -5,6 +5,7 @@ import { usePersona } from '../state/PersonaContext.jsx'
 import { dayLaundryReport, weekRazaiDay } from '../lib/drying.js'
 import { partsInTz, shortDate, weekdayName } from '../lib/time.js'
 import { dayWord } from '../lib/share.js'
+import { weekStreak } from '../lib/streak.js'
 import CityPicker, { CityPrompt } from '../components/CityPicker.jsx'
 import DemoBadge from '../components/DemoBadge.jsx'
 import { CrownIcon, RainIcon } from '../components/Icons.jsx'
@@ -44,6 +45,7 @@ function WeekContent({ forecast }) {
     [forecast, today],
   )
   const razai = useMemo(() => weekRazaiDay(forecast.hours, days.map((x) => x.day)), [forecast, days])
+  const streak = useMemo(() => weekStreak(days.map((x) => x.r.score)), [days])
   const label = (date) => dayWord(date, today, lang, t)
   // inside a sentence "Aaj"/"Kal" are lower case; weekday names stay capitalised
   const dayVar = (date) => (label(date) === weekdayName(date, lang) ? label(date) : label(date).toLowerCase())
@@ -82,6 +84,7 @@ function WeekContent({ forecast }) {
 
       <section className="card !px-3" aria-labelledby="days-head">
         <h2 id="days-head" className="px-2 text-lg font-extrabold">{t('week.days')}</h2>
+        <SunStreak streak={streak} days={days} label={label} />
         <ol className="stagger mt-1">
           {days.map(({ day, r }) => {
             const rain = Math.max(day.rainProbMax ?? 0, 0)
@@ -89,7 +92,7 @@ function WeekContent({ forecast }) {
             return (
               <li
                 key={day.date}
-                className={`grid grid-cols-[5.6rem_1fr_3.8rem] items-center gap-3 rounded-2xl px-2 py-2.5 ${crowned ? 'bg-dhoop-soft/70' : ''}`}
+                className={`grid grid-cols-[6.3rem_1fr_3.6rem] items-center gap-3 rounded-2xl px-2 py-2.5 ${crowned ? 'bg-dhoop-soft/70' : ''}`}
               >
                 <div className="min-w-0">
                   <p className="flex items-center gap-1 leading-tight font-extrabold">
@@ -125,6 +128,32 @@ function WeekContent({ forecast }) {
         </ol>
       </section>
       <p className="px-2 text-center text-xs leading-relaxed text-ink-soft">{t('andaza.note')}</p>
+    </div>
+  )
+}
+
+// Hafte ki dhoop: one sun per good laundry day, a cloud for the rest.
+function SunStreak({ streak, days, label }) {
+  const { t } = useI18n()
+  return (
+    <div className="mx-2 mt-2 mb-1 rounded-2xl bg-dhoop-soft px-3 py-2.5" aria-labelledby="streak-head">
+      <div className="flex items-baseline justify-between gap-2">
+        <p id="streak-head" className="text-xs font-extrabold text-ink-soft">{t('streak.title')}</p>
+        {streak.bestRun >= 2 && <p className="text-xs font-extrabold text-sabz-ink">🔥 {t('streak.run', { n: streak.bestRun })}</p>}
+      </div>
+      <ol className="mt-1 flex justify-between" aria-label={t('streak.good', { good: streak.good, total: streak.total })}>
+        {days.map(({ day }, i) => (
+          <li key={day.date} className="flex flex-col items-center">
+            <span className={`sun-pop text-[1.45rem] leading-none ${streak.marks[i] ? '' : 'opacity-45 grayscale'}`} style={{ animationDelay: `${i * 60}ms` }} aria-hidden="true">
+              {streak.marks[i] ? '☀️' : '☁️'}
+            </span>
+            <span className="mt-0.5 text-[0.62rem] font-bold text-ink-soft" aria-hidden="true">{i < 2 ? label(day.date) : day.date.slice(8).replace(/^0/, "")}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-1 text-sm font-extrabold">
+        {streak.good ? t('streak.good', { good: streak.good, total: streak.total }) : t('streak.none')}
+      </p>
     </div>
   )
 }

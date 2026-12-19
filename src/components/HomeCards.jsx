@@ -6,6 +6,7 @@ import { usePersona } from '../state/PersonaContext.jsx'
 import { formatTime, spokenRange } from '../lib/time.js'
 import AlertCard from './AlertCard.jsx'
 import { SunIcon, WindIcon, WindowIcon } from './Icons.jsx'
+import { reducedMotion, startDupattaGame } from './DupattaGame.jsx'
 
 const VERDICT_STYLE = {
   open: 'bg-sabz text-paper',
@@ -23,6 +24,15 @@ export function DupattaAlert({ wind, date }) {
       <span className="mt-1 block text-sm font-bold text-ink-soft">
         {t('wind.gust', { gust: wind.gust, time: formatTime(wind.time) })}
       </span>
+      {!reducedMotion() && (
+        <button
+          type="button"
+          onClick={startDupattaGame}
+          className="tap mt-2 inline-flex items-center rounded-full bg-blush px-4 text-sm font-extrabold text-ink transition-transform active:scale-95"
+        >
+          {t('dupatta.btn')}
+        </button>
+      )}
     </AlertCard>
   )
 }
@@ -64,11 +74,15 @@ export function KhidkiCard({ vent, date }) {
       <p key={persona} className="persona-swap leading-snug font-semibold">
         {say(`khidki.${vent.verdict}`, { date, vars: { time: range } })}
       </p>
-      <p className="text-xs leading-relaxed text-ink-soft">
+      <details className="group text-xs leading-relaxed text-ink-soft">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-bold text-neel [&::-webkit-details-marker]:hidden">
+          {t('khidki.more')}
+          <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
+        </summary>
         {/* the general smog note only where today's forecast agrees with it */}
         {Number(vent.start.slice(11, 13)) >= 10 && `${t('khidki.note')} `}
         {t('khidki.worst', { aqi: vent.worst })}. {t('khidki.source')}
-      </p>
+      </details>
     </section>
   )
 }
