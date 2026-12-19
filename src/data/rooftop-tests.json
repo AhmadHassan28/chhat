@@ -1,8 +1,26 @@
 {
-  "_howto": "Fill one row per item after the Sunday rooftop test. date: YYYY-MM-DD, fabric: halke | mota | jeans | kambal, estimate and actual: e.g. \"2.3 h\" or \"1:20 tak\". Empty strings show as a dash.",
+  "_howto": "Fill one row per item after the Sunday rooftop test. date: short like \"20 Dec\", fabric: halke | mota | jeans | kambal, estimate and actual: e.g. \"2.3 h\" or \"1:20 tak\". Empty strings show as a dash.",
   "rows": [
-    { "date": "", "city": "", "fabric": "", "estimate": "", "actual": "" },
-    { "date": "", "city": "", "fabric": "", "estimate": "", "actual": "" },
-    { "date": "", "city": "", "fabric": "", "estimate": "", "actual": "" }
+    {
+      "date": "20 Dec",
+      "city": "Lahore",
+      "fabric": "halke",
+      "estimate": "2¼ h · 1:14",
+      "actual": ""
+    },
+    {
+      "date": "20 Dec",
+      "city": "Lahore",
+      "fabric": "mota",
+      "estimate": "3 h · 1:58",
+      "actual": ""
+    },
+    {
+      "date": "20 Dec",
+      "city": "Lahore",
+      "fabric": "jeans",
+      "estimate": "4½ h · 3:36",
+      "actual": ""
+    }
   ]
 }
