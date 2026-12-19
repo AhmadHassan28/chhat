@@ -1,7 +1,7 @@
 // i18n: Roman Urdu ("ur") is the default; English ("en") is a toggle.
 // Every user-facing string goes through t(key). Missing keys fall back to
 // Roman Urdu, then to the key itself, so the UI never shows a blank.
-import { createContext, createElement, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, createElement, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { readPref, writePref } from './prefs.js'
 
 export const STRINGS = {
@@ -673,6 +673,9 @@ export function LangProvider({ children }) {
     const saved = readPref('lang')
     return LANGS.includes(saved) ? saved : 'ur'
   })
+  useEffect(() => {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ur-Latn'
+  }, [lang])
   const setLang = useCallback((next) => {
     setLangState(next)
     writePref('lang', next)

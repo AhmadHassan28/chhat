@@ -27,7 +27,7 @@ export default function PersonaSwitch() {
           aria-label={t(`persona.${p}`)}
           title={t(`persona.${p}`)}
           onClick={() => setPersona(p)}
-          className={`relative grid size-10 place-items-center rounded-full text-xl transition-transform duration-[var(--dur-fast)] active:scale-90 ${
+          className={`relative grid size-11 place-items-center rounded-full text-xl transition-transform duration-[var(--dur-fast)] active:scale-90 ${
             persona === p ? '' : 'opacity-70 grayscale-[35%] hover:opacity-100'
           }`}
         >
