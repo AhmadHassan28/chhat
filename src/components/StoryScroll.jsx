@@ -63,7 +63,53 @@ function StoryLive({ big }) {
   const wrap = useRef(null)
   const scene = useRef(null)
   const clockRef = useRef(null)
+  const canvas = useRef(null)
+  const three = useRef(null)
+  const [is3d, setIs3d] = useState(false)
   const text = useStoryText(big)
+
+  // Real 3D: load three.js only here, only if WebGL works; else keep 2D.
+  useEffect(() => {
+    let alive = true
+    let io = null
+    const ok = (() => {
+      try {
+        const c = document.createElement('canvas')
+        return Boolean(c.getContext('webgl2') || c.getContext('webgl'))
+      } catch {
+        return false
+      }
+    })()
+    if (!ok || navigator.connection?.saveData) return
+    // fetch three.js only when the story is about to scroll into view
+    const near = new Promise((resolve) => {
+      const pre = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          pre.disconnect()
+          resolve()
+        }
+      }, { rootMargin: '600px' })
+      pre.observe(wrap.current)
+    })
+    near
+      .then(() => import('../three/story3d.js'))
+      .then(({ createStory3D }) => {
+        if (!alive || !canvas.current) return
+        const api = createStory3D(canvas.current)
+        three.current = api
+        api.setProgress(Number(scene.current?.style.getPropertyValue('--p')) || 0)
+        io = new IntersectionObserver(([e]) => api.setActive(e.isIntersecting), { rootMargin: '100px' })
+        io.observe(wrap.current)
+        setIs3d(true)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+      io?.disconnect()
+      three.current?.dispose()
+      three.current = null
+    }
+  }, [])
 
   useEffect(() => {
     let frame = 0
@@ -93,6 +139,7 @@ function StoryLive({ big }) {
       set('--smog', smooth(0.7, 0.76, p) * (1 - smooth(0.82, 0.88, p)))
       set('--night', smooth(0.82, 0.92, p))
       sc.dataset.end = p > 0.88 ? '1' : '0'
+      three.current?.setProgress(p)
       if (clockRef.current) clockRef.current.textContent = clock(p)
     }
     const onScroll = () => {
@@ -113,7 +160,14 @@ function StoryLive({ big }) {
       <h2 id="story-head" className="sr-only">{t('story.title')}</h2>
       <div ref={scene} className="story-scene sticky top-2 mx-auto h-[calc(100svh-6.5rem)] max-h-[760px] min-h-[500px] px-3">
         <div className="story-stage relative h-full overflow-hidden rounded-[30px] shadow-[0_24px_50px_-28px_rgb(14_26_107/0.6)]">
-          <RooftopScene />
+          <div className={`absolute inset-0 transition-opacity duration-700 ${is3d ? 'opacity-0' : ''}`}>
+            <RooftopScene />
+          </div>
+          <canvas
+            ref={canvas}
+            className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${is3d ? 'opacity-100' : 'opacity-0'}`}
+            aria-hidden="true"
+          />
 
           {/* progress rail */}
           <div className="absolute top-3 right-4 left-4 z-20 flex gap-1" aria-hidden="true">
