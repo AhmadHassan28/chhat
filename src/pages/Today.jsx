@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { useI18n } from '../lib/i18n.js'
 import { useData } from '../state/DataContext.jsx'
 import { buildDayReports, dayExtras } from '../lib/today.js'
 import { FABRIC_ORDER, simulateDrying, weekRazaiDay } from '../lib/drying.js'
 import { useFeedback } from '../state/FeedbackContext.jsx'
 import FeedbackPrompt from '../components/FeedbackPrompt.jsx'
+
+// P2 replay is lazy-loaded (§11): its code arrives after the card is up.
+const ReplayScene = lazy(() => import('../components/ReplayScene.jsx'))
 import { currentHourIndex, formatClock, formatTime, partsInTz, spokenRange } from '../lib/time.js'
 import CityPicker, { CityPrompt } from '../components/CityPicker.jsx'
 import DemoBadge from '../components/DemoBadge.jsx'
@@ -112,6 +115,16 @@ function TodayContent({ r, which, nowStamp }) {
         <h2 id="strip-head" className="mb-4 text-lg font-extrabold">{t('strip.title')}</h2>
         <HourStrip strip={r.strip} nowStamp={which === 'aaj' ? nowStamp : null} />
       </section>
+
+      <Suspense fallback={<div className="card skeleton h-96" aria-hidden="true" />}>
+        <ReplayScene
+          hours={forecast.hours}
+          date={r.date}
+          hangAt={r.bestWindow?.start ?? `${r.date}T11:00`}
+          day={forecast.days.find((d) => d.date === r.date)}
+          multipliers={fb.multipliers}
+        />
+      </Suspense>
 
       {/* The smaller household decisions: quieter, no card chrome */}
       <KhidkiCard vent={extras.vent} date={r.date} />

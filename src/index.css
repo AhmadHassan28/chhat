@@ -264,3 +264,16 @@ dialog.sheet { overscroll-behavior: contain; }
 /* Persona line cross-fades when the persona changes */
 @keyframes swap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .persona-swap { animation: swap-in 260ms var(--ease-out) both; }
+
+/* Din ka Replay (§3 P2-1): drips and rain loop only while visible. */
+.drip { animation: drip 1.1s var(--ease-out) infinite; transform-box: fill-box; }
+.drip-2 { animation-delay: .45s; }
+.drip-3 { animation-delay: .8s; }
+@keyframes drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+.rain-fall { animation: rain-fall .7s linear infinite; }
+@keyframes rain-fall { from { transform: translate(0, -24px); } to { transform: translate(-8px, 24px); } }
+.fade-layer { transition: opacity 500ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .drip, .rain-fall { animation: none !important; }
+}
+.replay-range { accent-color: var(--color-neel); height: 44px; }
