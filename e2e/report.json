@@ -1,7 +1,361 @@
 {
   "base": "https://chhat-kappa.vercel.app",
-  "at": "2026-12-19T17:31:46.882Z",
+  "at": "2026-12-19T17:31:06.105Z",
   "results": [
+    {
+      "id": "L1",
+      "name": "Landing: first visit opens Landing with headline and buttons",
+      "status": "pass",
+      "details": [
+        "h1: Mausam nahi, ghar ke faisle.",
+        "CTA → #today"
+      ],
+      "ms": 3017
+    },
+    {
+      "id": "L2",
+      "name": "Landing: \"Lahore demo\" opens Today in demo mode with badge",
+      "status": "pass",
+      "details": [
+        "badge: Lahore demo — asli mausam ka snapshot."
+      ],
+      "ms": 3588
+    },
+    {
+      "id": "L3",
+      "name": "Landing: live big number (crore/lakh) links to Pakistan",
+      "status": "pass",
+      "details": [
+        "Aaj Pakistan ke 20 bade shehron mein lagbhag 5.4 crore logon ke liye dhulai ka din hai ☀️ Pakistan ki chhat de"
+      ],
+      "ms": 2988
+    },
+    {
+      "id": "L4",
+      "name": "Landing: \"Aur bhi mazay\" tiles go to the right places",
+      "status": "pass",
+      "details": [
+        "3 tiles; week → #week, reminder → #today (dupatta tile: see G1)"
+      ],
+      "ms": 5242
+    },
+    {
+      "id": "L5",
+      "name": "Landing: exploded view — tilt, 5 layers, labels, closes, CTA",
+      "status": "pass",
+      "details": [
+        "tilt 0→1.00, top layer lift 0.41, 5/5 labels, closes, CTA → #today"
+      ],
+      "ms": 7128
+    },
+    {
+      "id": "L6",
+      "name": "Landing: 3D rooftop story loads WebGL and plays to the end",
+      "status": "pass",
+      "details": [
+        "3D canvas visible; end CTA visible: true"
+      ],
+      "ms": 8983
+    },
+    {
+      "id": "T1",
+      "name": "Today: score 0–10, band, persona headline, Daalo/Utaaro, reasons",
+      "status": "pass",
+      "details": [
+        "score 9/10 · \"Kapray abhi daal do, warna shaam ko geelay hi pehnoge!\" · 1 reason chips",
+        "Daalo 10:00 · Utaaro 4:32"
+      ],
+      "ms": 2569
+    },
+    {
+      "id": "T2",
+      "name": "Today: 4 fabric rows with a time or \"nahi sookhega\", in order",
+      "status": "pass",
+      "details": [
+        "Halke kapray Lawn, cotton, dupatta 12:24 tak ~2½ ghante 🧺 Maine daal diye",
+        "Mote kapray Kameez, tauliya, uniform 1:03 tak ~3 ghante 🧺 Maine daal diye",
+        "Jeans Denim, mota pajama 1:57 tak ~4 ghante 🧺 Maine daal diye",
+        "Kambal Dhula hua kambal Aaj nahi sookhega agle din 11:49 tak 🧺 Maine daal diye"
+      ],
+      "ms": 2549
+    },
+    {
+      "id": "T3",
+      "name": "Today: hour strip 07–19 with the best window marked",
+      "status": "pass",
+      "details": [
+        "13 hourly bars, 4 in the best window"
+      ],
+      "ms": 2498
+    },
+    {
+      "id": "T4",
+      "name": "Today: Aaj/Kal switch, last-updated time, Refresh",
+      "status": "pass",
+      "details": [
+        "\"Aaj ki dhulai\" → \"Kal ki dhulai\"; refresh fetched again (2 calls); Update 10:30"
+      ],
+      "ms": 4637
+    },
+    {
+      "id": "T5",
+      "name": "Personas: Ammi / Anchor / Gen Z change the headline and are remembered",
+      "status": "pass",
+      "details": [
+        "👩‍👧 Kapray abhi daal do, warna shaam ko geelay hi pehnoge!",
+        "📺 Ahl-e-khana ko mashwara hai ke aaj dhulai mukammal kar lein.",
+        "😎 Sun said: main character energy. Kapray daal do fr.",
+        "after reload: Gen Z kept"
+      ],
+      "ms": 5411
+    },
+    {
+      "id": "T6",
+      "name": "Language: English toggle translates the app and is remembered",
+      "status": "pass",
+      "details": [
+        "h1 \"Today's laundry\", html lang=en, nav: Today Week Pakistan How?"
+      ],
+      "ms": 4798
+    },
+    {
+      "id": "T7",
+      "name": "Deadline planner: every item × every deadline gives an answer",
+      "status": "pass",
+      "details": [
+        "School uniform → Kal subah 8: 11:30 tak dho kar daal do — 3:00 tak sookh jayega. Sab se der 11:30 tak daal do 3:00 tak sookha Sab se pehle 10:30 se da",
+        "Kambal → Kal subah 8: Itni jaldi nahi sookhega. Doosra jora nikal lo, ya istri ka plan banao. Itne waqt mein itni dhoop kaafi nahi.",
+        "18 combinations answered; past time → \"Yeh waqt guzar chuka hai — aage ka waqt chuno.\""
+      ],
+      "ms": 7059
+    },
+    {
+      "id": "T8",
+      "name": "Share: WhatsApp Status image is a 1080×1920 PNG",
+      "status": "pass",
+      "details": [
+        "chhat-lahore-2026-12-19.png · 1080×1920 · 354 KB (no Web Share in desktop Chrome → download fallback)"
+      ],
+      "ms": 3191
+    },
+    {
+      "id": "T9",
+      "name": "Share: family-group text is copied in the right format",
+      "status": "pass",
+      "details": [
+        "🧺 Chhat · Lahore · 19 Dec",
+        "Dhulai: 9/10 ☀️ 10 baje daalo, 4:32 tak utaaro",
+        "🛏️ Razai ka din: Kal",
+        "🌫️ Khidki: band rakho — behtar 7–9 baje",
+        "🛌 Razai se nikalna: bohat mushkil",
+        "Ammi kehti hain: Kapray abhi daal do, warna shaam ko geelay hi pehnoge!",
+        "chhat-kappa.vercel.app"
+      ],
+      "ms": 3049
+    },
+    {
+      "id": "T10",
+      "name": "Reminder: calendar file at the Utaaro time with an alarm",
+      "status": "pass",
+      "details": [
+        "chhat-reminder.ics: SUMMARY:Kapre utaaro 🧺 · Lahore at 16:32 PKT = tile 4:32, alarm 10 min before"
+      ],
+      "ms": 3528
+    },
+    {
+      "id": "T11",
+      "name": "Suno: shows only with a fitting voice, reads the headline, stops",
+      "status": "pass",
+      "details": [
+        "hidden with no voice; with en-IN voice reads: \"Kapray abhi daal do, warna shaam ko geelay hi pehnoge!\" (headline \"Kapray abhi daal do, warna shaam ko geelay hi pehnoge!\")"
+      ],
+      "ms": 4822
+    },
+    {
+      "id": "T12",
+      "name": "Alerts: strong wind shows the dupatta alert (+ game button)",
+      "status": "pass",
+      "details": [
+        "1:00 ke aas paas jhakkar 42 km/h tak"
+      ],
+      "ms": 2387
+    },
+    {
+      "id": "T13",
+      "name": "Alerts: afternoon rain caps the score at 2 and shows a rain alert",
+      "status": "pass",
+      "details": [
+        "score 2/10 with 80% rain 11–3"
+      ],
+      "ms": 2455
+    },
+    {
+      "id": "T14",
+      "name": "Khidki (smog) card, Dhoop time and fun index",
+      "status": "pass",
+      "details": [
+        "khidki: Band hi rakho ·  · Sab se kam bura waqt · ",
+        "dhoop/fun: Dhoop sekne ka waqt 11–1 bajetakreeban 18° 11–1 baje chhat par baith jao, dhoop seko. Phone neeche rakh ke! 🛌 Aaj ka mood index Razai se ni"
+      ],
+      "ms": 2606
+    },
+    {
+      "id": "T15",
+      "name": "Replay: play, slider to 6 PM, items dry, \"pehle sookha\" banner",
+      "status": "pass",
+      "details": [
+        "end of day: Din ka replay Dekho aaj chhat par kya hoga — 10 baje daale. 🏁 Pehle sookha: Kurta 12:24 6:00 Waqt 8:00 1:00 6:00 Kurta ✓ 12:24 Jeans ✓ 1:57 Kambal 64%"
+      ],
+      "ms": 4287
+    },
+    {
+      "id": "T16",
+      "name": "Feedback loop: \"Maine daal diye\" → later \"sookh gaya?\" → answer → accuracy",
+      "status": "pass",
+      "details": [
+        "hang → Theek hai! ~12:48 tak sookh jayega. Phir poochenge 👀",
+        "later → Halke kapray sookh gaye?",
+        "answer \"geela\" → Maaf karna beta, agli dafa andaza theek hoga. · Agla andaza tumhari chhat ke hisaab se thora badlega. · 2 aur jawab ke baad tumhari accuracy dikhegi.",
+        "Science: Tumhari chhat par accuracy 67% 3 me se 2 andaze sahi Tumhari chhat ne yeh sikhaya: Halke kapray 8% dheere Mote kapray an"
+      ],
+      "ms": 7109
+    },
+    {
+      "id": "T17",
+      "name": "Feedback: \"geela\" makes that fabric slower next time (multiplier)",
+      "status": "pass",
+      "details": [
+        "halke kapray: 12:24 → 1:33 after 5 \"still wet\" answers"
+      ],
+      "ms": 4314
+    },
+    {
+      "id": "G1",
+      "name": "Dupatta pakdo: header tap → flies → catch → score; miss; landing tile",
+      "status": "pass",
+      "details": [
+        "header dupatta hidden while flying (away); caught → \"Ab tak 1 dupattay bachaye\"; miss → \"padosi ki chhat\" message; landing tile starts it"
+      ],
+      "ms": 18241
+    },
+    {
+      "id": "G2",
+      "name": "Dupatta pakdo: switched off for reduced motion",
+      "status": "pass",
+      "details": [
+        "no trigger, no tile, no flying layer"
+      ],
+      "ms": 2312
+    },
+    {
+      "id": "W1",
+      "name": "Hafta: 7 days, razai crown, sun streak matches the scores",
+      "status": "pass",
+      "details": [
+        "scores: 9, 9, 9, 8, 9, 7, 0 → 6 suns",
+        "razai: Razai ka din  Kal20 Dec"
+      ],
+      "ms": 2406
+    },
+    {
+      "id": "P1",
+      "name": "Pakistan: 20 cities, map dots, champion, last place, big number",
+      "status": "pass",
+      "details": [
+        "🏆 · Aaj ki chhat ka champion · Karachi 10/10 · 🫠 · Aakhri number · Muzaffarabad 2/10 — aaj baarish jeet gayi ☔",
+        "20 map dots, 20 ranked rows"
+      ],
+      "ms": 2919
+    },
+    {
+      "id": "P2",
+      "name": "Pakistan: ranking share card renders a PNG",
+      "status": "pass",
+      "details": [
+        "chhat-pakistan-2026-12-19.png · 1080×1920"
+      ],
+      "ms": 3739
+    },
+    {
+      "id": "S1",
+      "name": "Science: formula, folds open, fabric table, rooftop table, 4 sources",
+      "status": "pass",
+      "details": [
+        "4 folds open/close, 4 fabric rows, rooftop table 3 rows (empty until the Sunday test), 4 source links"
+      ],
+      "ms": 3285
+    },
+    {
+      "id": "C1",
+      "name": "City picker: quick chip, search \"Multan\", geolocation allowed",
+      "status": "pass",
+      "details": [
+        "chip → Karachi; search → Multan; location (Karachi coords) → Aaj ki dhulai | Karachi | — Shehar badlo | Aaj",
+        "9 weather calls in this test"
+      ],
+      "ms": 9983
+    },
+    {
+      "id": "C2",
+      "name": "Geolocation denied: friendly message, no error",
+      "status": "pass",
+      "details": [
+        "Location ki ijazat nahi mili — neeche se shehar chun lo."
+      ],
+      "ms": 4389
+    },
+    {
+      "id": "D1",
+      "name": "Demo mode: no internet → every page renders with \"Demo data\"",
+      "status": "pass",
+      "details": [
+        "landing: 469 words",
+        "today: 314 words",
+        "week: 166 words",
+        "pakistan: 204 words",
+        "science: 279 words"
+      ],
+      "ms": 9404
+    },
+    {
+      "id": "D2",
+      "name": "Network budget + cache: ≤ 3 calls per visit, 0 on a quick return",
+      "status": "pass",
+      "details": [
+        "landing → today → pakistan → week: 3 calls; reload within 30 min: 0 calls"
+      ],
+      "ms": 11710
+    },
+    {
+      "id": "D3",
+      "name": "Offline: after one visit the app reopens with no internet",
+      "status": "pass",
+      "details": [
+        "offline reload h1: Kal ki dhulai · replay works · week: \"Is hafte\" · pakistan: \"Pakistan ki Chhat\" · science: \"Yeh kaise kaam karta hai?\""
+      ],
+      "ms": 11459
+    },
+    {
+      "id": "D4",
+      "name": "Resilience: if the Replay file fails to load, the rest of Today still works",
+      "status": "pass",
+      "details": [
+        "Replay hidden (0), fabrics 4, share button ok — no blank page"
+      ],
+      "ms": 2875
+    },
+    {
+      "id": "A1",
+      "name": "Footer attribution, bottom nav, no overflow, tap targets ≥ 44px",
+      "status": "pass",
+      "details": [
+        "footer: Weather data by Open-Meteo.com (CC BY 4.0)",
+        "bottom nav: Aaj · Hafta · Pakistan · Kaise? all work",
+        "no sideways scroll on 5 pages × 320/360/414",
+        "all tap targets on Today ≥ 44px"
+      ],
+      "ms": 20546
+    },
     {
       "id": "R1",
       "name": "Real Open-Meteo (no fixtures): Lahore loads; if the API is busy (429) it falls back to demo with a badge",
@@ -9,8 +363,10 @@
       "details": [
         "live forecast call got 429 (rate limit from many test runs) → demo fallback + badge shown, 9/10; a separate plain visit got 200 + 200 and showed live data with no badge"
       ],
-      "ms": 5888
+      "ms": 5453
     }
   ],
-  "consoleErrors": []
+  "consoleErrors": [
+    "TypeError: Failed to fetch dynamically imported module: https://chhat-kappa.vercel.app/assets/ReplayScene-BjEjeuNO.js"
+  ]
 }
