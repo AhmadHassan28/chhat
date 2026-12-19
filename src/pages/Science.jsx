@@ -3,6 +3,8 @@ import {
   D_GOOD, FABRICS, FABRIC_ORDER, FOG_FACTOR, NIGHT_FACTOR, RAIN_PROB_LIMIT, VERY_HUMID_FACTOR, VERY_HUMID_RH,
 } from '../lib/drying.js'
 import tests from '../data/rooftop-tests.json'
+import { useFeedback } from '../state/FeedbackContext.jsx'
+import { MIN_FOR_ACCURACY } from '../lib/feedback.js'
 
 // Science page (CLAUDE.md §9b). Every number shown here is imported from
 // drying.js, so the page can never drift from the engine.
@@ -91,10 +93,7 @@ export default function Science() {
 
         <RooftopTests />
 
-        <section className="card-quiet" aria-labelledby="acc-head">
-          <h2 id="acc-head" className="font-extrabold">{t('sci.acc.title')}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t('sci.acc.empty')}</p>
-        </section>
+        <MyAccuracy />
 
         <section className="rounded-[28px] bg-dhoop-soft p-5" aria-labelledby="honest-head">
           <h2 id="honest-head" className="text-lg font-extrabold">{t('sci.honest.title')}</h2>
@@ -164,6 +163,52 @@ function RooftopTests() {
         </tbody>
       </table>
       {!filled && <p className="mt-2 px-2 text-xs text-ink-soft">{t('sci.tests.empty')}</p>}
+    </section>
+  )
+}
+
+// "Tumhari chhat par accuracy" — from this phone's feedback answers only.
+function MyAccuracy() {
+  const { t } = useI18n()
+  const { accuracy: acc, multipliers, attempts, clear } = useFeedback()
+  const learned = FABRIC_ORDER.filter((f) => multipliers[f] !== undefined)
+  const pctOf = (m) => Math.round(Math.abs(m - 1) * 100)
+  return (
+    <section className={acc.ready ? 'card' : 'card-quiet'} aria-labelledby="acc-head">
+      <h2 id="acc-head" className="font-extrabold">{t('sci.acc.title')}</h2>
+      {acc.ready ? (
+        <p className="mt-1 flex items-baseline gap-3">
+          <span className="text-[2.6rem] leading-none font-extrabold tracking-tight text-neel tabular-nums">{acc.pct}%</span>
+          <span className="text-sm font-bold text-ink-soft">{t('sci.acc.count', { total: acc.total, correct: acc.correct })}</span>
+        </p>
+      ) : (
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+          {t('sci.acc.empty')}
+          {acc.total > 0 && <> {t('fb.accSoon', { n: MIN_FOR_ACCURACY - acc.total })}</>}
+        </p>
+      )}
+      {learned.length > 0 && (
+        <>
+          <p className="mt-3 text-sm font-bold">{t('sci.acc.learned')}</p>
+          <ul className="mt-1 text-sm">
+            {learned.map((f) => {
+              const m = multipliers[f]
+              const key = m > 1.001 ? 'slower' : m < 0.999 ? 'faster' : 'same'
+              return (
+                <li key={f} className="flex justify-between border-t border-ink/8 py-1.5">
+                  <span>{t(`fabric.${f}`)}</span>
+                  <span className="font-bold">{t(`sci.acc.${key}`, { pct: pctOf(m) })}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+      {attempts.length > 0 && (
+        <button type="button" onClick={clear} className="tap mt-2 min-h-11 text-sm font-bold text-mirch-ink underline underline-offset-2">
+          {t('sci.acc.clear')}
+        </button>
+      )}
     </section>
   )
 }

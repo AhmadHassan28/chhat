@@ -11,7 +11,7 @@ const ITEM_ICON = (id) => FABRIC_ICONS[ITEMS[id].fabric]
 
 // "Kab tak chahiye?" card: pick an item + deadline, get a persona-voiced
 // answer with the latest safe start and the earliest good start.
-export default function DeadlinePlanner({ hours, nowStamp }) {
+export default function DeadlinePlanner({ hours, nowStamp, multipliers = {} }) {
   const { t, lang } = useI18n()
   const { say, persona } = usePersona()
   const saved = readPref('planner') ?? {}
@@ -22,8 +22,8 @@ export default function DeadlinePlanner({ hours, nowStamp }) {
 
   const deadline = dlId === 'custom' ? custom : presetDeadline(dlId, nowStamp)
   const plan = useMemo(
-    () => (deadline ? planForDeadline(hours, ITEMS[item].fabric, deadline, nowStamp) : null),
-    [hours, item, deadline, nowStamp],
+    () => (deadline ? planForDeadline(hours, ITEMS[item].fabric, deadline, nowStamp, multipliers) : null),
+    [hours, item, deadline, nowStamp, multipliers],
   )
   const remember = (next) => writePref('planner', { item, dlId, ...next })
   const pickItem = (i) => { setItem(i); remember({ item: i }) }

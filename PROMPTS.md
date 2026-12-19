@@ -6,7 +6,7 @@
 | Sat 2 – 5 PM | 3 Aaj screen, 4 Personas | 3 ✅ 4 ✅ |
 | Sat 5 – 8 PM | 5 Deadline planner, 6 Share | 5 ✅ 6 ✅ |
 | Sat 8 PM – 12 AM | 7 Hafta/Razai/Khidki/Dupatta/Dhoop/fun, 8 Pakistan map + deploy → **FEATURE FREEZE** | 7 ✅ 8 ✅ · deploy ✅ |
-| Sun 10 AM – 1 PM | 9 Landing + Science, 10 Feedback + accuracy | 9 ✅ |
+| Sun 10 AM – 1 PM | 9 Landing + Science, 10 Feedback + accuracy | 9 ✅ 10 ✅ |
 | Sun 1 – 3 PM | Rooftop test + Prompt 11 Replay (only if time) | |
 | Sun 3 – 7 PM | 12 Final QA + phone tests | |
 | Sun 7 – 8 PM | Submit ✅ | |

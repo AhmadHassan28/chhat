@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { useI18n } from '../lib/i18n.js'
 import { useData } from '../state/DataContext.jsx'
 import { buildDayReports, dayExtras } from '../lib/today.js'
-import { FABRIC_ORDER, weekRazaiDay } from '../lib/drying.js'
+import { FABRIC_ORDER, simulateDrying, weekRazaiDay } from '../lib/drying.js'
+import { useFeedback } from '../state/FeedbackContext.jsx'
+import FeedbackPrompt from '../components/FeedbackPrompt.jsx'
 import { currentHourIndex, formatClock, formatTime, partsInTz, spokenRange } from '../lib/time.js'
 import CityPicker, { CityPrompt } from '../components/CityPicker.jsx'
 import DemoBadge from '../components/DemoBadge.jsx'
@@ -27,7 +29,8 @@ export default function Today() {
   const ready = status === 'ready' && forecast
   const [cityOpen, setCityOpen] = useState(false)
   const [picked, setPicked] = useState(null)
-  const built = useMemo(() => (forecast ? buildDayReports(forecast) : null), [forecast])
+  const { multipliers } = useFeedback()
+  const built = useMemo(() => (forecast ? buildDayReports(forecast, multipliers) : null), [forecast, multipliers])
   const which = picked && built?.reports[picked] ? picked : built?.auto ?? 'aaj'
 
   return (
@@ -60,10 +63,20 @@ function TodayContent({ r, which, nowStamp }) {
   const [toast, showToast] = useToast()
   const { say, persona } = usePersona()
   const bringTime = formatTime(r.bringInBy)
+  const fb = useFeedback()
+  // "Maine daal diye": only for today, while there is still time to dry.
+  const canHang = which === 'aaj' && nowStamp < r.bringInBy && nowStamp.slice(11) >= '06:00'
+  const hangNow = (fabric) => {
+    const sim = simulateDrying(forecast.hours, nowStamp, fabric, fb.multipliers)
+    if (!sim.finishTime) return showToast(t('fb.toastNo'))
+    fb.hung({ fabric, start: nowStamp, predictedFinish: sim.finishTime, city: forecast.location.name })
+    showToast(t('fb.toast', { time: formatTime(sim.finishTime) }))
+  }
 
   return (
     <div className="space-y-4">
       <Hero r={r} headKey={headKey} onShare={() => setShareOpen(true)} />
+      <FeedbackPrompt nowStamp={nowStamp} />
 
       {r.rainCapped && (
         <AlertCard icon={RainIcon} title={t('alert.rain')}>
@@ -72,7 +85,7 @@ function TodayContent({ r, which, nowStamp }) {
       )}
       <DupattaAlert wind={extras.wind} date={r.date} />
 
-      <DeadlinePlanner hours={forecast.hours} nowStamp={nowStamp} />
+      <DeadlinePlanner hours={forecast.hours} nowStamp={nowStamp} multipliers={fb.multipliers} />
 
       {/* Per fabric */}
       <section className="card" aria-labelledby="fabrics-head">
@@ -82,7 +95,14 @@ function TodayContent({ r, which, nowStamp }) {
         </p>
         <ul className="mt-1 divide-y divide-ink/[0.07]">
           {FABRIC_ORDER.map((f) => (
-            <FabricRow key={f} fabric={f} result={r.perFabric[f]} date={r.date} which={which} />
+            <FabricRow
+              key={f}
+              fabric={f}
+              result={r.perFabric[f]}
+              date={r.date}
+              which={which}
+              hang={canHang ? { onLine: fb.active(f), onHang: () => hangNow(f) } : null}
+            />
           ))}
         </ul>
       </section>
