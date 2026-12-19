@@ -37,6 +37,7 @@ Tick each one. If something fails, note the phone + browser.
 - [ ] Aaj: "Utaarne ka reminder lagao" → calendar file opens → event "Kapre utaaro" at the Utaaro time
 - [ ] Aaj: "🔊 Suno" (only shows if the phone has a suitable voice) → reads the headline; tap again stops
 - [ ] Tap the dupatta in the header → it flies; tap it → "Shabash!"; let one go → "padosi ki chhat" message
+- [ ] Kapre bachao (#khel): level 2 → hang all 3 → red alert "12 baje baarish" → bring all in → hang again after rain → 3 ⭐; smooth on the phone, buttons easy to hit, phone buzzes when rain starts (Android)
 - [ ] Hafta: the row of suns (☀️/☁️) matches the 7 days below
 
 **iPhone Safari**

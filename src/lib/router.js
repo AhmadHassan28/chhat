@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { readPref, writePref } from './prefs.js'
 
-export const ROUTES = ['landing', 'today', 'week', 'pakistan', 'science']
+export const ROUTES = ['landing', 'today', 'week', 'pakistan', 'science', 'khel']
 
 export function routeFromHash(hash, isReturning) {
   const name = String(hash || '').replace(/^#\/?/, '')

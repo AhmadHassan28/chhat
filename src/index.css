@@ -70,7 +70,7 @@ body {
 
 ::selection { background: var(--color-dhoop); color: var(--color-ink); }
 
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap-style: balance; }
 p { text-wrap-style: pretty; }
 
 /* ── Building blocks ──────────────────────────────────────────── */
@@ -383,3 +383,17 @@ html[data-dupatta="away"] .cloth-3 { opacity: 0; transition: opacity var(--dur-f
 .fold[open] .fold-body { animation: fold-in var(--dur-ui) var(--ease-out) both; }
 @keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }
 .nudge::after { content: ''; position: absolute; right: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right: 0; border-left-color: var(--color-ink); }
+
+/* ── Kapre bachao (#khel) ─────────────────────────────────────────── */
+/* Cards settle in with a tiny overshoot; the alert drops in and nudges
+   once (anticipation for the rain); stars pop one by one. */
+.khel-pop { animation: khel-pop var(--dur-enter, 380ms) var(--ease-spring, cubic-bezier(.34,1.56,.64,1)) both; }
+@keyframes khel-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.khel-alert { animation: khel-drop 420ms var(--ease-spring, cubic-bezier(.34,1.56,.64,1)) both, khel-nudge 500ms 420ms ease-in-out 2; }
+@keyframes khel-drop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes khel-nudge { 25% { transform: rotate(-1.2deg); } 75% { transform: rotate(1.2deg); } }
+.khel-star { display: inline-block; animation: khel-star 460ms var(--ease-spring, cubic-bezier(.34,1.56,.64,1)) both; }
+@keyframes khel-star { from { opacity: 0; transform: scale(.2) rotate(-40deg); } 60% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) {
+  .khel-pop, .khel-alert, .khel-star { animation: none; }
+}

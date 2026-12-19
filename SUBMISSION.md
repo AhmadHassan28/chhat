@@ -17,15 +17,17 @@
 5. **Kab tak chahiye?** — "Kal subah 8 baje uniform" → exact time to wash.
 6. **Share karo** → WhatsApp Status image; "Family group ke liye copy karo".
 7. **Hafta** — a row of suns: good laundry days this week + the razai day 👑.
-8. Easter egg: tap the dupatta on the header clothesline — the wind takes it, catch it!
-9. **Pakistan** — 20-city map and champion city. **Kaise?** — the science + accuracy.
+8. **Kapre bachao** (Landing tile / Aaj → 🌧️) — a 1-minute game: Guddu hangs the washing, the **same drying engine** dries it, and the Chhat rain alert comes 1½ hours early. Bring it in → 3 ⭐; ignore it → soaked. Level 2 "Dopahar ki baarish" is the best one to show.
+9. Easter egg: tap the dupatta on the header clothesline — the wind takes it, catch it!
+10. **Pakistan** — 20-city map and champion city. **Kaise?** — the science + accuracy.
 
 ## Points to say (judging criteria)
 
-- **Execution (30):** real Open-Meteo data, 292 tests, demo mode (never a blank screen), works offline, 3 network calls per visit.
+- **Execution (30):** real Open-Meteo data, 312 unit tests + 40 browser tests, demo mode (never a blank screen), works offline, 3 network calls per visit.
 - **Problem (20):** every Pakistani home dries clothes on the roof; UK Met Office: washing is the top reason people check the forecast.
 - **Originality (20):** first laundry forecast for Pakistan; deadline planner + personas + feedback-learning are new.
-- **Design (20):** Dhoop & Neel look, Roman Urdu, 3D rooftop story, exploded card, share cards.
+- **Design (20):** Dhoop & Neel look, Roman Urdu, 3D rooftop story, exploded card, share cards, the Kapre bachao game.
+- **Why the game matters:** it shows the product's value in one minute — the alert is what saves the washing, and the drying speed is the real engine, not made up.
 - **Potential (10):** same engine → farmers drying crops (Fasal Sukhao), dhobi businesses; already scales to 20 cities.
 
 ## Last checklist

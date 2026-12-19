@@ -136,6 +136,15 @@ function TodayContent({ r, which, nowStamp }) {
       </Suspense>
       </Boundary>
 
+      <a href="#khel" className="tap flex items-center gap-3 rounded-2xl bg-neel-soft px-4 py-3 transition-transform active:scale-[0.98]">
+        <span aria-hidden="true" className="text-2xl">🌧️</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-extrabold">{t('more.khel')}</span>
+          <span className="block text-sm text-ink-soft">{t('khel.today')}</span>
+        </span>
+        <span aria-hidden="true" className="font-extrabold text-neel">→</span>
+      </a>
+
       {/* The smaller household decisions: quieter, no card chrome */}
       <KhidkiCard vent={extras.vent} date={r.date} />
       <DhoopFunCard sun={extras.sun} fun={extras.fun} date={r.date} />

@@ -53,15 +53,20 @@ async function newCtx(browser, { mod, net = 'fixture', counter, rm = false, vp =
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
   })
   const page = await ctx.newPage()
+  const errors = [] // this test's own errors (also collected globally below)
   if (clock) await page.clock.setFixedTime(clock)
-  page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`))
+  page.on('pageerror', (e) => {
+    errors.push(e.message)
+    consoleErrors.push(`pageerror: ${e.message}`)
+  })
   page.on('console', (m) => {
     if (m.type() !== 'error') return
     const tx = m.text()
     if (/ERR_FAILED|ERR_INTERNET_DISCONNECTED|429|GPU stall/.test(tx)) return
+    errors.push(tx.slice(0, 200))
     consoleErrors.push(tx.slice(0, 200))
   })
-  return { ctx, page }
+  return { ctx, page, errors }
 }
 
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null
@@ -144,7 +149,11 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
     await page.getByRole('link', { name: /Reminder/ }).click()
     await page.waitForTimeout(600)
     expect((await page.evaluate(() => location.hash)) === '#today', 'reminder tile')
-    log(`${n} tiles; week → #week, reminder → #today (dupatta tile: see G1)`)
+    await go(page, 'landing')
+    await page.getByRole('link', { name: /Kapre bachao/ }).first().click()
+    await page.waitForTimeout(800)
+    expect((await page.evaluate(() => location.hash)) === '#khel', 'game tile')
+    log(`${n} tiles; game → #khel, week → #week, reminder → #today (dupatta tile: see G1)`)
     await ctx.close()
   })
 
@@ -585,6 +594,135 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
   })
 
   // ── Week / Pakistan / Science ──────────────────────────────────────
+
+  // ── Kapre bachao (#khel) ──────────────────────────────────────────
+  // Plays a level through the real UI buttons. The clock is fast-forwarded
+  // with the page's own test hook (window.__khel._skip) to keep runs short;
+  // the rules underneath are the tested src/lib/game.js.
+  const item = (page, name) => page.locator('ul[aria-label="Kapre"] button', { hasText: name })
+  async function startLevel(page, n) {
+    await go(page, 'khel', 1200)
+    await page.locator('ol button').nth(n).click()
+    await page.waitForTimeout(400)
+    const brief = await page.locator('section[aria-labelledby="khel-head"]').innerText()
+    await page.getByRole('button', { name: /Shuru karo/ }).click()
+    return brief
+  }
+  async function hangAll(page) {
+    for (const n of ['Kurta', 'Tauliya', 'Jeans']) await item(page, n).click()
+    await page.waitForFunction(() => [...document.querySelectorAll('ul[aria-label="Kapre"] button')].every((b) => /Utaaro/.test(b.innerText)), null, { timeout: 15000 })
+  }
+  const skip = (page, h) => page.evaluate((x) => window.__khel._skip(x), h)
+  // fast-forward in small steps until the page shows what we wait for
+  async function skipUntil(page, cond, max = 40) {
+    for (let i = 0; i < max; i++) {
+      if (await page.evaluate(cond)) return true
+      await skip(page, 0.25)
+      await page.waitForTimeout(60)
+    }
+    return false
+  }
+  const clock = (page) => page.locator('#khel-head + p').innerText()
+  const dump = (page) => page.evaluate(() => { const s = window.__khel.state; return s.t.toFixed(2) + ' ' + s.items.map((i) => `${i.id}:${i.at}:${(1 - i.wet).toFixed(2)}:${i.soaked}`).join(' ') })
+
+  await test('K1', 'Khel: 4 levels, app advice, alert → bring in → hang again → 3 stars saved', async (log) => {
+    const { ctx, page } = await newCtx(B)
+    await go(page, 'khel', 1200)
+    const levels = await page.locator('ol button').count()
+    expect(levels === 4, 'levels ' + levels)
+    const brief = await startLevel(page, 1)
+    expect(/Baarish 12–1 baje/.test(brief) && /Utaaro 12 se pehle/.test(brief), 'advice: ' + brief)
+    await hangAll(page)
+    expect(await skipUntil(page, () => !!document.querySelector('.khel-alert')), 'no alert came')
+    const alertAt = await clock(page)
+    const alert = await page.locator('.khel-alert').innerText()
+    expect(/12 baje baarish/.test(alert), 'alert: ' + alert)
+    const red = await page.locator('ul[aria-label="Kapre"] button.bg-mirch').count()
+    for (const n of ['Kurta', 'Tauliya', 'Jeans']) {
+      const b = item(page, n)
+      if (/Utaaro/.test(await b.innerText())) await b.click()
+    }
+    await page.waitForFunction(() => [...document.querySelectorAll('ul[aria-label="Kapre"] button')].every((b) => !/Utaaro|Ja raha/.test(b.innerText)), null, { timeout: 20000 })
+    const inAt = await clock(page)
+    const trace = ['in ' + (await dump(page))]
+    // let the rain pass while everything is inside
+    await skipUntil(page, () => /Baarish ho rahi/.test(document.querySelector('.khel-alert')?.innerText || ''))
+    await skipUntil(page, () => !document.querySelector('.khel-alert'))
+    const rehang = []
+    for (const n of ['Kurta', 'Tauliya', 'Jeans']) {
+      const b = item(page, n)
+      if (/Daalo/.test(await b.innerText())) { await b.click(); rehang.push(n) }
+    }
+    await page.waitForTimeout(3000)
+    trace.push('rehung ' + (await dump(page)))
+    // bring each one in as soon as it is dry
+    for (let i = 0; i < 60; i++) {
+      if (await page.locator('.khel-star').count()) break
+      for (const n of ['Kurta', 'Tauliya', 'Jeans']) {
+        const b = item(page, n)
+        const tx = await b.innerText()
+        if (/Utaaro/.test(tx) && /100% sookha/.test(tx)) await b.click()
+      }
+      await skip(page, 0.25)
+      await page.waitForTimeout(250)
+    }
+    await page.waitForSelector('.khel-star', { timeout: 30000 })
+    const end = await page.locator('section[aria-labelledby="khel-head"] .khel-pop').innerText()
+    const stars = await page.locator('section[aria-labelledby="khel-head"] [role="img"][aria-label*="star"]').getAttribute('aria-label')
+    trace.push('end ' + (await dump(page)))
+    expect(/3 \/ 3/.test(stars), 'stars ' + stars + ' · ' + trace.join(' | '))
+    await shot(page, 'khel-end')
+    await page.getByRole('button', { name: /Levels/ }).click()
+    const saved = await page.locator('ol button').nth(1).locator('[role="img"]').getAttribute('aria-label')
+    expect(/3 \/ 3/.test(saved), 'saved ' + saved)
+    log(`4 levels · advice "Baarish 12–1 · Utaaro 12 se pehle" · alert at ${alertAt}: "${alert.trim()}" · ${red} buttons turned red · all in by ${inAt} · re-hung after rain: ${rehang.join(', ')}`)
+    log(`end: ${end.replace(/\s*\n\s*/g, ' · ').slice(0, 160)} · menu shows ${saved}`)
+    await ctx.close()
+  })
+
+  await test('K2', 'Khel: ignoring the alert soaks the clothes and costs stars; canvas taps work', async (log) => {
+    const { ctx, page, errors } = await newCtx(B)
+    await startLevel(page, 3)
+    const canvas = page.locator('section[aria-labelledby="khel-head"] canvas')
+    const box = await canvas.boundingBox()
+    for (let i = 0; i < 3; i++) {
+      await canvas.click({ position: { x: box.width * 0.14, y: box.height * 0.8 } }) // the basket
+      await page.waitForTimeout(120)
+    }
+    await page.waitForFunction(() => [...document.querySelectorAll('ul[aria-label="Kapre"] button')].every((b) => /Utaaro/.test(b.innerText)), null, { timeout: 15000 })
+    // straight into the 10–11 rain, nothing brought in
+    await skipUntil(page, () => /Baarish ho rahi/.test(document.querySelector('.khel-alert')?.innerText || ''))
+    await page.waitForTimeout(300)
+    const sky = await page.locator('#khel-head').locator('xpath=../..').locator('span.rounded-full').innerText()
+    await skip(page, 7)
+    await page.waitForSelector('.khel-pop', { timeout: 20000 })
+    const end = await page.locator('section[aria-labelledby="khel-head"] .khel-pop').innerText()
+    const stars = await page.locator('section[aria-labelledby="khel-head"] [role="img"][aria-label*="star"]').getAttribute('aria-label')
+    expect(!/3 \/ 3/.test(stars), 'should lose stars: ' + stars)
+    expect(/🌧️×/.test(end), 'soaked marks: ' + end)
+    expect(!errors.length, 'errors: ' + errors.join(' | '))
+    log(`canvas basket taps hung all 3 · during rain the chip said "${sky}" · end: ${stars} · ${end.replace(/\s*\n\s*/g, ' · ').slice(0, 140)}`)
+    await ctx.close()
+  })
+
+  await test('K3', 'Khel: English, reduced motion and 320px all play without errors', async (log) => {
+    const { ctx, page, errors } = await newCtx(B, { rm: true, vp: { width: 320, height: 640 } })
+    await page.addInitScript(() => localStorage.setItem('chhat.lang', JSON.stringify('en')))
+    await go(page, 'khel', 1200)
+    await page.locator('ol button').first().click()
+    await page.getByRole('button', { name: /^▶ Start/ }).click()
+    await page.locator('ul[aria-label="Clothes"] button', { hasText: 'Kurta' }).click()
+    await page.waitForTimeout(2500)
+    await skip(page, 3)
+    const label = await page.locator('ul[aria-label="Clothes"] button', { hasText: 'Kurta' }).innerText()
+    const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)
+    expect(!over, 'sideways scroll at 320')
+    expect(/Bring in/.test(label), 'kurta button: ' + label)
+    expect(!errors.length, 'errors: ' + errors.join(' | '))
+    log(`320px, reduced motion, English: kurta "${label.replace(/\s*\n\s*/g, ' ')}", no overflow, no errors`)
+    await ctx.close()
+  })
+
   await test('W1', 'Hafta: 7 days, razai crown, sun streak matches the scores', async (log) => {
     const { ctx, page } = await newCtx(B, { clock: MORNING })
     await go(page, 'week', 2000)
@@ -744,11 +882,13 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
     const replay = await page.locator('section[aria-labelledby="replay-head"] input[type="range"]').count()
     expect(replay === 1, 'replay missing offline')
     const others = []
-    for (const h of ['week', 'pakistan', 'science']) {
+    for (const h of ['week', 'pakistan', 'science', 'khel']) {
       await go(page, h, 1200)
       others.push(`${h}: "${await page.locator('h1').first().innerText()}"`)
     }
-    log('offline reload h1: ' + h1 + ' · replay works · ' + others.join(' · '))
+    const levels = await page.locator('ol button').count()
+    expect(levels === 4, 'game offline: levels ' + levels)
+    log('offline reload h1: ' + h1 + ' · replay works · ' + others.join(' · ') + ' (4 levels)')
     await ctx.close()
   })
 
@@ -778,13 +918,13 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
     log('bottom nav: Aaj · Hafta · Pakistan · Kaise? all work')
     for (const w of [320, 360, 414]) {
       await page.setViewportSize({ width: w, height: 800 })
-      for (const h of ['landing', 'today', 'week', 'pakistan', 'science']) {
+      for (const h of ['landing', 'today', 'week', 'pakistan', 'science', 'khel']) {
         await go(page, h, 900)
         const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
         expect(o <= 0, `${h}@${w} overflows by ${o}px`)
       }
     }
-    log('no sideways scroll on 5 pages × 320/360/414')
+    log('no sideways scroll on 6 pages × 320/360/414')
     await page.setViewportSize({ width: 360, height: 800 })
     await go(page, 'today', 1500)
     const small = await page.evaluate(() =>

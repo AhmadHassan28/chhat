@@ -1,15 +1,15 @@
 {
   "base": "http://localhost:4179",
-  "at": "2026-12-19T20:45:30.795Z",
+  "at": "2026-12-19T21:12:50.653Z",
   "results": [
     {
-      "id": "S1",
-      "name": "Science: formula, folds open, fabric table, rooftop plan/results, 4 sources",
+      "id": "D3",
+      "name": "Offline: after one visit the app reopens with no internet",
       "status": "pass",
       "details": [
-        "4 folds open/close, 4 fabric rows, rooftop table: plan (3 rows, 4 columns; no \"actual\" column until a real test), 4 source links"
+        "offline reload h1: Aaj ki dhulai · replay works · week: \"Is hafte\" · pakistan: \"Pakistan ki Chhat\" · science: \"Yeh kaise kaam karta hai?\" · khel: \"Kapre bachao 🧺\" (4 levels)"
       ],
-      "ms": 3441
+      "ms": 12382
     }
   ],
   "consoleErrors": []

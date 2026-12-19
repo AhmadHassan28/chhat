@@ -95,6 +95,7 @@ function FunTiles() {
   const voice = useVoice(lang)
   const [still] = useState(reducedMotion)
   const tiles = [
+    { key: 'khel', emoji: '🌧️', href: '#khel' },
     { key: 'remind', emoji: '📅', href: '#today' },
     voice && { key: 'suno', emoji: '🔊', href: '#today' },
     !still && { key: 'dupatta', emoji: '🧣', onClick: startDupattaGame },
