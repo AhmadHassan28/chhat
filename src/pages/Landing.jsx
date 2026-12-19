@@ -7,6 +7,8 @@ import { cityScores, formatPeople, GOOD_THRESHOLD, peopleWithGoodDhulai } from '
 import Jaali from '../components/Jaali.jsx'
 import StoryScroll from '../components/StoryScroll.jsx'
 import ExplodedView from '../components/ExplodedView.jsx'
+import { useVoice } from '../components/SpeakButton.jsx'
+import { reducedMotion, startDupattaGame } from '../components/DupattaGame.jsx'
 
 const METOFFICE =
   'https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2025/laundry-and-outfit-planning-among-the-leading-motivations-behind-checking-the-forecast-research-reveals'
@@ -43,6 +45,8 @@ export default function Landing() {
         </a>
       </div>
       <p className="text-center text-xs font-semibold text-ink-soft">{t('landing.free')}</p>
+
+      <FunTiles />
 
       <ExplodedView />
 
@@ -82,6 +86,46 @@ export default function Landing() {
         <span aria-hidden="true">→</span>
       </a>
     </>
+  )
+}
+
+// "Aur bhi mazay": the small extras, one tap each, so nobody misses them.
+function FunTiles() {
+  const { t, lang } = useI18n()
+  const voice = useVoice(lang)
+  const [still] = useState(reducedMotion)
+  const tiles = [
+    { key: 'remind', emoji: '📅', href: '#today' },
+    voice && { key: 'suno', emoji: '🔊', href: '#today' },
+    !still && { key: 'dupatta', emoji: '🧣', onClick: startDupattaGame },
+    { key: 'week', emoji: '☀️', href: '#week' },
+  ].filter(Boolean)
+  const cls =
+    'tap flex h-full flex-col items-start gap-1.5 rounded-2xl bg-paper px-3 py-3 text-left shadow-[0_0_0_1px_rgb(20_25_56/0.07),0_8px_18px_-14px_rgb(20_25_56/0.5)] transition-transform active:scale-[0.97]'
+  const body = ({ key, emoji }) => (
+    <>
+      <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl bg-dhoop-soft text-lg">{emoji}</span>
+      <span className="min-w-0 w-full">
+        <span className="block text-sm leading-tight font-extrabold">{t(`more.${key}`)}</span>
+        <span className="block text-xs font-semibold text-ink-soft">{t(`more.${key}.sub`)}</span>
+      </span>
+    </>
+  )
+  return (
+    <section aria-labelledby="more-head" className="pt-2">
+      <h2 id="more-head" className="mb-2 text-sm font-extrabold text-neel">{t('more.title')}</h2>
+      <ul className="grid grid-cols-2 gap-2 [&>li:last-child:nth-child(odd)]:col-span-2">
+        {tiles.map((x) => (
+          <li key={x.key}>
+            {x.href ? (
+              <a href={x.href} className={cls}>{body(x)}</a>
+            ) : (
+              <button type="button" onClick={x.onClick} className={`${cls} w-full`}>{body(x)}</button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

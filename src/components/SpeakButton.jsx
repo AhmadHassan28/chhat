@@ -15,7 +15,7 @@ function pickVoice(voices, lang) {
   return null
 }
 
-function useVoice(lang) {
+export function useVoice(lang) {
   const [voice, setVoice] = useState(null)
   useEffect(() => {
     const synth = typeof window !== 'undefined' ? window.speechSynthesis : null

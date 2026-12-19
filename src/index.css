@@ -382,3 +382,4 @@ html[data-dupatta="away"] .cloth-3 { opacity: 0; transition: opacity var(--dur-f
 @keyframes sun-pop { from { opacity: 0; transform: scale(.4) rotate(-30deg); } }
 .fold[open] .fold-body { animation: fold-in var(--dur-ui) var(--ease-out) both; }
 @keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }
+.nudge::after { content: ''; position: absolute; right: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right: 0; border-left-color: var(--color-ink); }
