@@ -9,10 +9,12 @@
 import {
   AmbientLight, BoxGeometry, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry,
   DirectionalLight, DoubleSide, Float32BufferAttribute, Fog, Group, HemisphereLight, InstancedMesh,
-  Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshStandardMaterial, Object3D, PCFShadowMap, PerspectiveCamera,
+  Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, PCFShadowMap, PerspectiveCamera,
   PlaneGeometry, Points, PointsMaterial, QuadraticBezierCurve3, RGBADepthPacking, RepeatWrapping, Scene, ShaderMaterial, BackSide,
   SphereGeometry, SRGBColorSpace, TubeGeometry, Vector3, WebGLRenderer, BufferGeometry,
+  NeutralToneMapping,
 } from 'three'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 const C = {
   neel: '#1D2FD0', neelDeep: '#0E1A6B', dhoop: '#FFB81C', dhoopSoft: '#FFE7A8', cream: '#FFF4E2',
@@ -28,8 +30,8 @@ const smooth = (a, b, p) => {
 // ── Time-of-day keyframes (p → sky, fog, light) ─────────────────────
 const SKY = [
   { p: 0.0, sky: '#DDE3EC', fog: '#E7EAF0', near: 0.5, far: 13, sun: 0.15, sunCol: '#FFF4E2', hemi: 1.1, hemiSky: '#EEF2FA', hemiGround: '#C8BFAF' },
-  { p: 0.2, sky: '#CFE2FF', fog: '#DCE8FB', near: 20, far: 95, sun: 2.4, sunCol: '#FFF1D2', hemi: 1.0, hemiSky: '#DCEBFF', hemiGround: '#D8C6A8' },
-  { p: 0.46, sky: '#B9D3FF', fog: '#CFE0FA', near: 25, far: 110, sun: 2.9, sunCol: '#FFF6E4', hemi: 1.0, hemiSky: '#DCEBFF', hemiGround: '#D8C6A8' },
+  { p: 0.2, sky: '#CFE2FF', fog: '#DCE8FB', near: 20, far: 95, sun: 2.9, sunCol: '#FFF1D2', hemi: 0.75, hemiSky: '#DCEBFF', hemiGround: '#D8C6A8' },
+  { p: 0.46, sky: '#B9D3FF', fog: '#CFE0FA', near: 25, far: 110, sun: 3.3, sunCol: '#FFF6E4', hemi: 0.75, hemiSky: '#DCEBFF', hemiGround: '#D8C6A8' },
   { p: 0.64, sky: '#FFD6B0', fog: '#F6D2B5', near: 18, far: 90, sun: 2.0, sunCol: '#FFC27A', hemi: 0.9, hemiSky: '#FFE2C8', hemiGround: '#C9A98A' },
   { p: 0.77, sky: '#C2A585', fog: '#B99D7E', near: 4, far: 40, sun: 0.9, sunCol: '#FF9450', hemi: 0.8, hemiSky: '#D6BFA2', hemiGround: '#8C7A66' },
   { p: 0.92, sky: '#0E1A6B', fog: '#121F6E', near: 20, far: 95, sun: 0.0, sunCol: '#FF9450', hemi: 0.45, hemiSky: '#3346E0', hemiGround: '#141938' },
@@ -52,10 +54,10 @@ function skyAt(p) {
 // ── Camera path: positions and look targets at key moments ──────────
 const CAM_KEYS = [0, 0.15, 0.33, 0.55, 0.7, 0.86, 1]
 const CAM_POS = [
-  [0.4, 4.4, 10.8], [-1.0, 2.6, 8.8], [0.2, 2.7, 9.8], [3.4, 2.4, 7.4], [-1.6, 2.9, 9.6], [0, 9.5, 15.5], [0, 12.5, 18.5],
+  [2.6, 4.6, 10.4], [-1.0, 2.6, 8.8], [-3.4, 3.4, 9.8], [3.8, 3.0, 8.8], [-1.6, 2.9, 9.6], [0, 9.5, 15.5], [0, 12.5, 18.5],
 ].map((v) => new Vector3(...v))
 const CAM_LOOK = [
-  [0, 2.3, 0], [-1.4, 6.6, -8], [-0.7, 1.8, 1], [1.9, 1.85, 1], [5.2, 3.6, -12], [0, -1.2, -12], [0, -2.4, -16],
+  [0, 2.1, 0], [-1.4, 6.6, -8], [-0.2, 1.5, 1], [0.3, 1.55, 1], [5.2, 3.6, -12], [0, -1.2, -12], [0, -2.4, -16],
 ].map((v) => new Vector3(...v))
 const posCurve = new CatmullRomCurve3(CAM_POS, false, 'centripetal')
 const lookCurve = new CatmullRomCurve3(CAM_LOOK, false, 'centripetal')
@@ -154,6 +156,9 @@ export function createStory3D(canvas) {
   renderer.setPixelRatio(baseRatio())
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
+  // neutral tone mapping keeps the brand colours but rolls off highlights softly
+  renderer.toneMapping = NeutralToneMapping
+  renderer.toneMappingExposure = 1.05
 
   const scene = new Scene()
   scene.background = new Color(SKY[0].sky)
@@ -212,6 +217,10 @@ export function createStory3D(canvas) {
   sunLight.shadow.bias = -0.0008
   sunLight.shadow.normalBias = 0.03
   scene.add(sunLight, sunLight.target)
+  // cool back light: outlines the clothes and walls against the sky
+  const rim = new DirectionalLight('#BFD4FF', 0.7)
+  rim.position.set(2, 5, -8)
+  scene.add(rim)
 
   const mat = (color, extra = {}) => new MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...extra })
   const add = (mesh, cast = true, receive = true) => {
@@ -239,12 +248,12 @@ export function createStory3D(canvas) {
     m.material.map.repeat.set(Math.max(w, d) / 0.9, 1.2)
     m.position.set(x, 0.55, z)
     add(m)
-    const cap = add(new Mesh(new BoxGeometry(w + 0.08, 0.12, d + 0.08), capMat))
+    const cap = add(new Mesh(new RoundedBoxGeometry(w + 0.12, 0.16, d + 0.12, 2, 0.06), capMat))
     cap.position.set(x, 1.16, z)
   }
 
   // Mumty (stair room) with a neel door, and the black water tank on top
-  const mumty = add(new Mesh(new BoxGeometry(2.6, 2.6, 2.6), mat(C.blush)))
+  const mumty = add(new Mesh(new RoundedBoxGeometry(2.6, 2.6, 2.6, 3, 0.12), mat(C.blush)))
   mumty.position.set(-5, 1.3, -5)
   const door = add(new Mesh(new BoxGeometry(1.1, 2, 0.06), mat(C.neel)), false)
   door.position.set(-4.6, 1.0, -3.68)
@@ -260,7 +269,7 @@ export function createStory3D(canvas) {
   // Charpai (woven bed) in the corner
   const charpai = new Group()
   const wood = mat('#9A5B2A', { roughness: 0.7 })
-  const top = new Mesh(new BoxGeometry(1.4, 0.08, 2.3), mat('#ffffff', { map: niwarTex() }))
+  const top = new Mesh(new RoundedBoxGeometry(1.4, 0.1, 2.3, 2, 0.04), mat('#ffffff', { map: niwarTex() }))
   top.position.y = 0.55
   charpai.add(top)
   for (const [x, z] of [[-0.66, -1.1], [0.66, -1.1], [-0.66, 1.1], [0.66, 1.1]]) {
@@ -295,11 +304,31 @@ export function createStory3D(canvas) {
 
   // Clothes: shaped, waving planes. Wet = darker, heavier (less sway).
   const clothes = []
+  // Each cloth gets real volume: a body bulge (a kurta is round, jeans have
+  // two round legs) plus soft vertical folds that deepen towards the hem.
+  const BULGE = { kurta: 0.22, uniform: 0.2, jeans: 0.13, dupatta: 0 }
+  function restZ(kind, x, y, w, h) {
+    const hang = -y / h
+    const u = (2 * x) / w // -1 … 1 across the cloth
+    let z = 0
+    if (kind === 'jeans') {
+      const leg = Math.min(Math.abs(u + 0.5), Math.abs(u - 0.5)) * 2 // 0 at each leg centre
+      z += BULGE.jeans * Math.max(0, 1 - leg * leg) * (0.5 + 0.5 * hang)
+    } else {
+      z += BULGE[kind] * Math.max(0, 1 - u * u) * (1 - 0.35 * hang)
+    }
+    const folds = kind === 'dupatta' ? 0.08 : 0.05
+    z += Math.sin(u * (kind === 'dupatta' ? 9 : 6) + 0.7) * folds * (0.25 + hang)
+    return z
+  }
   function makeCloth(kind, x, w, h, wet, dry, key) {
-    const geo = new PlaneGeometry(w, h, 10, 14)
+    const geo = new PlaneGeometry(w, h, 18, 22)
     geo.translate(0, -h / 2, 0)
     const alphaMap = shapeTex(kind)
-    const m = new MeshStandardMaterial({ color: wet, side: DoubleSide, alphaMap, alphaTest: 0.5, roughness: 0.95 })
+    const m = new MeshPhysicalMaterial({
+      color: wet, side: DoubleSide, alphaMap, alphaTest: 0.5, roughness: 0.9,
+      sheen: 1, sheenRoughness: 0.55, sheenColor: new Color('#ffffff').multiplyScalar(0.35),
+    })
     const mesh = new Mesh(geo, m)
     mesh.customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, alphaMap, alphaTest: 0.5 })
     mesh.castShadow = true
@@ -307,11 +336,13 @@ export function createStory3D(canvas) {
     scene.add(mesh)
     // pegs
     for (const dx of [-w * 0.32, w * 0.32]) {
-      const peg = add(new Mesh(new BoxGeometry(0.06, 0.16, 0.06), mat('#D98E00')), false)
+      const peg = add(new Mesh(new RoundedBoxGeometry(0.07, 0.18, 0.07, 1, 0.025), mat('#D98E00')), false)
       peg.position.set(x + dx, ropeY(x + dx) - 0.02, 1)
       mesh.userData.pegs = [...(mesh.userData.pegs || []), peg]
     }
     const base = Float32Array.from(geo.attributes.position.array)
+    const rest = new Float32Array(base.length / 3)
+    for (let i = 0; i < rest.length; i++) rest[i] = restZ(kind, base[i * 3], base[i * 3 + 1], w, h)
     // drips under each wet cloth
     const n = 7
     const dgeo = new BufferGeometry()
@@ -321,7 +352,8 @@ export function createStory3D(canvas) {
     dgeo.setAttribute('position', new Float32BufferAttribute(dp, 3))
     const drips = new Points(dgeo, new PointsMaterial({ color: '#4FA8FF', size: 0.07, transparent: true, opacity: 0.9, depthWrite: false }))
     scene.add(drips)
-    const c = { mesh, geo, base, wet: new Color(wet), dry: new Color(dry), key, x, h, drips, seeds, phase: Math.random() * 6 }
+    mesh.receiveShadow = true
+    const c = { mesh, geo, base, rest, wet: new Color(wet), dry: new Color(dry), key, x, h, drips, seeds, phase: Math.random() * 6 }
     clothes.push(c)
     return c
   }
@@ -332,7 +364,7 @@ export function createStory3D(canvas) {
 
   // Neighbourhood: other rooftops (instanced), their tanks, and night lights
   const N = 70
-  const houses = new InstancedMesh(new BoxGeometry(1, 1, 1), mat('#ffffff'), N)
+  const houses = new InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.04), mat('#ffffff'), N)
   const tanks = new InstancedMesh(new CylinderGeometry(0.6, 0.6, 1.1, 14), mat('#22263A'), N)
   houses.receiveShadow = true
   const dummy = new Object3D()
@@ -540,7 +572,7 @@ export function createStory3D(canvas) {
       const d = dryness[c.key]
       c.mesh.material.color.copy(c.wet).lerp(c.dry, c.key === 'uni' ? 0.5 + 0.5 * smooth(0.6, 0.7, p) : d)
       // a little self-light so back-lit cloth keeps its colour
-      c.mesh.material.emissive.copy(c.mesh.material.color).multiplyScalar((c.key === 'uni' ? 0.45 : 0.22) * (1 - night))
+      c.mesh.material.emissive.copy(c.mesh.material.color).multiplyScalar((c.key === 'uni' ? 0.28 : 0.1) * (1 - night))
       const amp = (0.05 + 0.17 * (c.key === 'uni' ? 1 : d)) * gust
       const pos = c.geo.attributes.position
       for (let i = 0; i < pos.count; i++) {
@@ -548,11 +580,14 @@ export function createStory3D(canvas) {
         const by = c.base[i * 3 + 1]
         const hang = -by / c.h // 0 at the rope → 1 at the hem
         const wave = Math.sin(t * 2.3 + bx * 2.2 + by * 1.6 + c.phase) * amp * hang
-        pos.setZ(i, wave + Math.sin(t * 1.1 + c.phase) * 0.04 * hang)
+        pos.setZ(i, c.rest[i] + wave + Math.sin(t * 1.1 + c.phase) * 0.04 * hang)
         pos.setX(i, bx + Math.sin(t * 1.7 + by * 2 + c.phase) * 0.02 * hang)
       }
       pos.needsUpdate = true
       c.geo.computeVertexNormals()
+      // the whole piece swings on the rope like a pendulum (true 3D motion)
+      c.mesh.rotation.x = Math.sin(t * 1.3 + c.phase) * 0.12 * amp * 4
+      c.mesh.rotation.y = Math.sin(t * 0.6 + c.phase) * 0.06
       // drips while wet
       const wet = c.key === 'uni' ? 0 : 1 - d
       c.drips.visible = wet > 0.08 && p > 0.12
@@ -572,6 +607,7 @@ export function createStory3D(canvas) {
     cityLights.material.opacity = night
     stars.material.opacity = night
     ambient.intensity = 0.15 + night * 0.25
+    rim.intensity = 0.7 * (1 - night * 0.6)
 
     // camera: follow the spline, damped
     const u = camU(p)

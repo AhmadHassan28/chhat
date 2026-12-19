@@ -62,8 +62,11 @@ export default function ExplodedView() {
     const TAG_W = 136
     const TAG_H = 40
     const fit = () => {
+      // fit the fully exploded stack (≈250 px wide, ≈450 px tall at scale 1)
+      // beside the label column and below the caption
       const w = world.clientWidth
-      st.style.setProperty('--s', Math.min(1, Math.max(0.6, (w - TAG_W - 18) / 250)).toFixed(3))
+      const h = world.clientHeight
+      st.style.setProperty('--s', Math.min(1, (w - TAG_W - 18) / 250, (h - 24) / 470).toFixed(3))
     }
     const place = () => {
       const wr = world.getBoundingClientRect()
@@ -157,7 +160,7 @@ export default function ExplodedView() {
           </h2>
           <div className="relative mx-auto mt-1 h-10 max-w-[32ch] text-sm leading-snug text-ink-soft">
             {[0, 1, 2, 3].map((i) => (
-              <p key={i} className="xv-cap absolute inset-x-0 top-0" style={{ '--v': `var(--cap${i})` }}>
+              <p key={i} className="xv-cap absolute inset-x-0 top-0 mx-auto w-fit rounded-2xl bg-cream/85 px-3 py-0.5 backdrop-blur-sm" style={{ '--v': `var(--cap${i})` }}>
                 {t(`xv.cap${i}`)}
               </p>
             ))}
