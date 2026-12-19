@@ -1,8 +1,8 @@
 # Chhat — feature test report
 
-Automated end-to-end run of `e2e/features.cjs` (Playwright, Chromium, 360×780 phone) against **https://chhat-kappa.vercel.app** on 2026-12-19T17:31:06.105Z.
+Automated end-to-end run of `e2e/features.cjs` (Playwright, Chromium, 360×780 phone) against **https://chhat-kappa.vercel.app** on 2026-12-19T21:17:39.745Z.
 
-**Result: 37/37 passed.**
+**Result: 40/40 passed.**
 
 Weather comes from the bundled Lahore snapshot (so results are repeatable), with a fixed clock of 19 Dec 2026, 10:30 AM PKT. R1 is the one test that calls the real Open-Meteo API.
 
@@ -10,8 +10,8 @@ Weather comes from the bundled Lahore snapshot (so results are repeatable), with
 |---|---|---|---|
 | L1 | Landing: first visit opens Landing with headline and buttons | ✅ | h1: Mausam nahi, ghar ke faisle. · CTA → #today |
 | L2 | Landing: "Lahore demo" opens Today in demo mode with badge | ✅ | badge: Lahore demo — asli mausam ka snapshot. |
-| L3 | Landing: live big number (crore/lakh) links to Pakistan | ✅ | Aaj Pakistan ke 20 bade shehron mein lagbhag 5.4 crore logon ke liye dhulai ka din hai ☀️ Pakistan ki chhat de |
-| L4 | Landing: "Aur bhi mazay" tiles go to the right places | ✅ | 3 tiles; week → #week, reminder → #today (dupatta tile: see G1) |
+| L3 | Landing: live big number (crore/lakh) links to Pakistan | ✅ | Aaj Pakistan ke 20 bade shehron mein lagbhag 4.7 crore logon ke liye dhulai ka din hai ☀️ Pakistan ki chhat de |
+| L4 | Landing: "Aur bhi mazay" tiles go to the right places | ✅ | 4 tiles; game → #khel, week → #week, reminder → #today (dupatta tile: see G1) |
 | L5 | Landing: exploded view — tilt, 5 layers, labels, closes, CTA | ✅ | tilt 0→1.00, top layer lift 0.41, 5/5 labels, closes, CTA → #today |
 | L6 | Landing: 3D rooftop story loads WebGL and plays to the end | ✅ | 3D canvas visible; end CTA visible: true |
 | T1 | Today: score 0–10, band, persona headline, Daalo/Utaaro, reasons | ✅ | score 9/10 · "Kapray abhi daal do, warna shaam ko geelay hi pehnoge!" · 1 reason chips · Daalo 10:00 · Utaaro 4:32 |
@@ -33,22 +33,25 @@ Weather comes from the bundled Lahore snapshot (so results are repeatable), with
 | T17 | Feedback: "geela" makes that fabric slower next time (multiplier) | ✅ | halke kapray: 12:24 → 1:33 after 5 "still wet" answers |
 | G1 | Dupatta pakdo: header tap → flies → catch → score; miss; landing tile | ✅ | header dupatta hidden while flying (away); caught → "Ab tak 1 dupattay bachaye"; miss → "padosi ki chhat" message; landing tile starts it |
 | G2 | Dupatta pakdo: switched off for reduced motion | ✅ | no trigger, no tile, no flying layer |
+| K1 | Khel: 4 levels, app advice, alert → bring in → hang again → 3 stars saved | ✅ | 4 levels · advice "Baarish 12–1 · Utaaro 12 se pehle" · alert at 10:44: "🌧️ Chhat alert: 12 baje baarish! Kapre utaaro" · 3 buttons turned red · all in by 11:38 · re-hung after rain: Kurta, Tauliya, Jeans · end: ⭐ · ⭐ · ⭐ · Shabash! Sab sookha, kuch nahi bheega 🎉 · Kurta: sookha · Tauliya: sookha · Jeans: sookha · Asli chhat par yeh alert Chhat app subah hi de deta hai · menu shows 3 / 3 star |
+| K2 | Khel: ignoring the alert soaks the clothes and costs stars; canvas taps work | ✅ | canvas basket taps hung all 3 · during rain the chip said "🌧️ Baarish" · end: 0 / 3 star · ⭐ · ⭐ · ⭐ · Aaj sab geela… phir koshish karo! 🙇 · Kurta: geela · 🌧️×2 · Tauliya: geela · 🌧️×2 · Jeans: geela · 🌧️×2 · Asli chhat par yeh |
+| K3 | Khel: English, reduced motion and 320px all play without errors | ✅ | 320px, reduced motion, English: kurta "Kurta Bring in · 100% dry", no overflow, no errors |
 | W1 | Hafta: 7 days, razai crown, sun streak matches the scores | ✅ | scores: 9, 9, 9, 8, 9, 7, 0 → 6 suns · razai: Razai ka din Kal20 Dec |
 | P1 | Pakistan: 20 cities, map dots, champion, last place, big number | ✅ | 🏆 · Aaj ki chhat ka champion · Karachi 10/10 · 🫠 · Aakhri number · Muzaffarabad 2/10 — aaj baarish jeet gayi ☔ · 20 map dots, 20 ranked rows |
 | P2 | Pakistan: ranking share card renders a PNG | ✅ | chhat-pakistan-2026-12-19.png · 1080×1920 |
-| S1 | Science: formula, folds open, fabric table, rooftop table, 4 sources | ✅ | 4 folds open/close, 4 fabric rows, rooftop table 3 rows (empty until the Sunday test), 4 source links |
+| S1 | Science: formula, folds open, fabric table, rooftop plan/results, 4 sources | ✅ | 4 folds open/close, 4 fabric rows, rooftop table: plan (3 rows, 4 columns; no "actual" column until a real test), 4 source links |
 | C1 | City picker: quick chip, search "Multan", geolocation allowed | ✅ | chip → Karachi; search → Multan; location (Karachi coords) → Aaj ki dhulai \| Karachi \| — Shehar badlo \| Aaj · 9 weather calls in this test |
 | C2 | Geolocation denied: friendly message, no error | ✅ | Location ki ijazat nahi mili — neeche se shehar chun lo. |
-| D1 | Demo mode: no internet → every page renders with "Demo data" | ✅ | landing: 469 words · today: 314 words · week: 166 words · pakistan: 204 words · science: 279 words |
+| D1 | Demo mode: no internet → every page renders with "Demo data" | ✅ | landing: 475 words · today: 341 words · week: 166 words · pakistan: 204 words · science: 308 words |
 | D2 | Network budget + cache: ≤ 3 calls per visit, 0 on a quick return | ✅ | landing → today → pakistan → week: 3 calls; reload within 30 min: 0 calls |
-| D3 | Offline: after one visit the app reopens with no internet | ✅ | offline reload h1: Kal ki dhulai · replay works · week: "Is hafte" · pakistan: "Pakistan ki Chhat" · science: "Yeh kaise kaam karta hai?" |
+| D3 | Offline: after one visit the app reopens with no internet | ✅ | offline reload h1: Aaj ki dhulai · replay works · week: "Is hafte" · pakistan: "Pakistan ki Chhat" · science: "Yeh kaise kaam karta hai?" · khel: "Kapre bachao 🧺" (4 levels) |
 | D4 | Resilience: if the Replay file fails to load, the rest of Today still works | ✅ | Replay hidden (0), fabrics 4, share button ok — no blank page |
-| A1 | Footer attribution, bottom nav, no overflow, tap targets ≥ 44px | ✅ | footer: Weather data by Open-Meteo.com (CC BY 4.0) · bottom nav: Aaj · Hafta · Pakistan · Kaise? all work · no sideways scroll on 5 pages × 320/360/414 · all tap targets on Today ≥ 44px |
-| R1 | Real Open-Meteo (no fixtures): Lahore loads; if the API is busy (429) it falls back to demo with a badge | ✅ | live forecast call got 429 (rate limit from many test runs) → demo fallback + badge shown, 9/10; a separate plain visit got 200 + 200 and showed live data with no badge |
+| A1 | Footer attribution, bottom nav, no overflow, tap targets ≥ 44px | ✅ | footer: Weather data by Open-Meteo.com (CC BY 4.0) · bottom nav: Aaj · Hafta · Pakistan · Kaise? all work · no sideways scroll on 6 pages × 320/360/414 · all tap targets on Today ≥ 44px |
+| R1 | Real Open-Meteo (no fixtures): Lahore loads; if the API is busy (429) it falls back to demo with a badge | ✅ | demo badge: yes (API busy/rate-limited → fallback worked); 9/10 |
 
 ## Console errors during the run
 
-- `TypeError: Failed to fetch dynamically imported module: https://chhat-kappa.vercel.app/assets/ReplayScene-BjEjeuNO.js`
+- `TypeError: Failed to fetch dynamically imported module: https://chhat-kappa.vercel.app/assets/ReplayScene-DJprfXTs.js`
 
 D4 blocks the Replay file on purpose, so that error is expected.
 
