@@ -796,8 +796,10 @@ const pngSize = (buf) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) })
     await ctx.close()
   })
 
-  await test('R1', 'Real Open-Meteo (no fixtures): Lahore loads live data, no demo badge', async (log) => {
+  await test('R1', 'Real Open-Meteo (no fixtures): Lahore loads; if the API is busy (429) it falls back to demo with a badge', async (log) => {
     const { ctx, page } = await newCtx(B, { net: 'real' })
+    if (process.env.DEBUG_R1) page.on('response', (r) => /open-meteo/.test(r.url()) && console.log('R1', r.status(), r.url().slice(0, 80)))
+    if (process.env.DEBUG_R1) page.on('requestfailed', (r) => console.log('R1 failed', r.url().slice(0, 80), r.failure().errorText))
     await go(page, 'today', 5000)
     const demo = await page.getByText('Demo data').count()
     const hero = await page.locator('section[aria-labelledby="score-head"]').innerText()
