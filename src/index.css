@@ -209,3 +209,19 @@ p { text-wrap: pretty; }
   }
   .cloth, .cloth > g, .sun-rays, .cloud, .sticker-spin { animation: none !important; }
 }
+
+/* ── Bottom sheet (native <dialog>): slides up, backdrop fades ─────── */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+dialog.sheet[open] { animation: sheet-up var(--dur-enter) var(--ease-out); }
+dialog.sheet[open]::backdrop { animation: fade-in var(--dur-ui) var(--ease-out); }
+dialog.sheet { overscroll-behavior: contain; }
+
+/* Loading shimmer for skeletons */
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skeleton {
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgb(20 25 56 / 0.06) 25%, rgb(20 25 56 / 0.11) 50%, rgb(20 25 56 / 0.06) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}

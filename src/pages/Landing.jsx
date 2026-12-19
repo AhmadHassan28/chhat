@@ -1,4 +1,5 @@
 import { useI18n } from '../lib/i18n.js'
+import { useData } from '../state/DataContext.jsx'
 
 const FEATURES = [
   { n: 'f1', icon: ScoreIcon, tile: 'bg-neel text-paper' },
@@ -8,6 +9,7 @@ const FEATURES = [
 
 export default function Landing() {
   const { t } = useI18n()
+  const { startDemo } = useData()
   return (
     <>
       <section className="relative pt-3">
@@ -26,7 +28,7 @@ export default function Landing() {
           {t('page.landing.cta')}
           <span aria-hidden="true">→</span>
         </a>
-        <a href="#today" className="btn btn-ghost flex-1">
+        <a href="#today" onClick={startDemo} className="btn btn-ghost flex-1">
           {t('page.landing.demo')}
         </a>
       </div>

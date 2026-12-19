@@ -46,3 +46,26 @@ export function shortDate(dateISO) {
   const [, mo, d] = dateISO.split('-').map(Number)
   return `${d} ${MONTHS[mo - 1]}`
 }
+
+/** Wall-clock parts of an instant in a timezone: { date, h, m }. */
+export function partsInTz(timezone = 'Asia/Karachi', at = new Date()) {
+  try {
+    const p = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      }).formatToParts(at).map((x) => [x.type, x.value]),
+    )
+    return { date: `${p.year}-${p.month}-${p.day}`, h: Number(p.hour), m: Number(p.minute) }
+  } catch {
+    return { date: at.toISOString().slice(0, 10), h: at.getUTCHours(), m: at.getUTCMinutes() }
+  }
+}
+
+/** Index of the hour row for "now" (or the first row if out of range). */
+export function currentHourIndex(hours, timezone, at = new Date()) {
+  const { date, h } = partsInTz(timezone, at)
+  const stamp = `${date}T${String(h).padStart(2, '0')}:00`
+  const i = hours.findIndex((x) => x.time === stamp)
+  return i === -1 ? 0 : i
+}

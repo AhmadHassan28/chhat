@@ -1,1 +1,202 @@
-[]
+[
+ {
+  "name": "Lahore",
+  "nameUr": "لاہور",
+  "lat": 31.5204,
+  "lon": 74.3587,
+  "population": 13004135,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Karachi",
+  "nameUr": "کراچی",
+  "lat": 24.8608,
+  "lon": 67.0104,
+  "population": 18868021,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure from memory; GeoNames has an older 11.6M"
+ },
+ {
+  "name": "Islamabad",
+  "nameUr": "اسلام آباد",
+  "lat": 33.7215,
+  "lon": 73.0433,
+  "population": 1108872,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 urban figure from memory; GeoNames has an older 0.6M"
+ },
+ {
+  "name": "Rawalpindi",
+  "nameUr": "راولپنڈی",
+  "lat": 33.5973,
+  "lon": 73.0479,
+  "population": 3357612,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Faisalabad",
+  "nameUr": "فیصل آباد",
+  "lat": 31.4155,
+  "lon": 73.0897,
+  "population": 3691999,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure from memory; GeoNames has 3.80M"
+ },
+ {
+  "name": "Multan",
+  "nameUr": "ملتان",
+  "lat": 30.1968,
+  "lon": 71.4782,
+  "population": 2215381,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure from memory; GeoNames has 2.17M"
+ },
+ {
+  "name": "Peshawar",
+  "nameUr": "پشاور",
+  "lat": 34.008,
+  "lon": 71.5785,
+  "population": 1905975,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure from memory; GeoNames has 4.76M (district)"
+ },
+ {
+  "name": "Quetta",
+  "nameUr": "کوئٹہ",
+  "lat": 30.1841,
+  "lon": 67.0014,
+  "population": 1565546,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Hyderabad",
+  "nameUr": "حیدرآباد",
+  "lat": 25.3969,
+  "lon": 68.3772,
+  "population": 1921275,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Sialkot",
+  "nameUr": "سیالکوٹ",
+  "lat": 32.4927,
+  "lon": 74.5313,
+  "population": 911817,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Gujranwala",
+  "nameUr": "گوجرانوالہ",
+  "lat": 32.1557,
+  "lon": 74.1871,
+  "population": 2415980,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure from memory; GeoNames has 2.51M"
+ },
+ {
+  "name": "Bahawalpur",
+  "nameUr": "بہاولپور",
+  "lat": 29.3978,
+  "lon": 71.6752,
+  "population": 903795,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Sargodha",
+  "nameUr": "سرگودھا",
+  "lat": 32.0859,
+  "lon": 72.6742,
+  "population": 975886,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Sukkur",
+  "nameUr": "سکھر",
+  "lat": 27.7032,
+  "lon": 68.8589,
+  "population": 563851,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Abbottabad",
+  "nameUr": "ایبٹ آباد",
+  "lat": 34.1463,
+  "lon": 73.2117,
+  "population": 275890,
+  "approximate": true,
+  "populationSource": "GeoNames via Open-Meteo geocoding",
+  "populationNote": "GeoNames figure; not checked against Census 2023"
+ },
+ {
+  "name": "Mardan",
+  "nameUr": "مردان",
+  "lat": 34.1979,
+  "lon": 72.0497,
+  "population": 300424,
+  "approximate": true,
+  "populationSource": "GeoNames via Open-Meteo geocoding",
+  "populationNote": "GeoNames figure; not checked against Census 2023"
+ },
+ {
+  "name": "Gujrat",
+  "nameUr": "گجرات",
+  "lat": 32.5742,
+  "lon": 74.0754,
+  "population": 574240,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Sahiwal",
+  "nameUr": "ساہیوال",
+  "lat": 30.666,
+  "lon": 73.1019,
+  "population": 538344,
+  "approximate": false,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure; matches GeoNames"
+ },
+ {
+  "name": "Larkana",
+  "nameUr": "لاڑکانہ",
+  "lat": 27.559,
+  "lon": 68.212,
+  "population": 551716,
+  "approximate": true,
+  "populationSource": "https://www.pbs.gov.pk/digital-census/detailed-results",
+  "populationNote": "Census 2023 city figure from memory; GeoNames has 0.36M"
+ },
+ {
+  "name": "Muzaffarabad",
+  "nameUr": "مظفرآباد",
+  "lat": 34.37,
+  "lon": 73.4708,
+  "population": 725000,
+  "approximate": true,
+  "populationSource": "GeoNames via Open-Meteo geocoding",
+  "populationNote": "AJK is outside the PBS 2023 census; GeoNames figure"
+ }
+]
