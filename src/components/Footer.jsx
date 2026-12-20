@@ -15,12 +15,6 @@ export default function Footer() {
         </a>
       </p>
       <p className="mt-2">{t('footer.privacy')}</p>
-      <p className="mt-1">
-        {t('footer.made')} ☀️ ·{' '}
-        <a href="https://github.com/AhmadHassan28/chhat" target="_blank" rel="noopener noreferrer" className="font-bold text-ink underline underline-offset-2">
-          {t('footer.github')}
-        </a>
-      </p>
     </footer>
   )
 }

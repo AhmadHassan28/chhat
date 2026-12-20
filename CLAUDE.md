@@ -309,7 +309,7 @@ Rules: kind humour only; no insults, no body/religion jokes, no stereotypes beyo
 5. Three feature cards: Dhulai score · Kab tak chahiye? · Khidki & smog.
 6. "Kyun?" strip with sources: Met Office laundry research; UK drying indexes; "Pakistan mein pehli dafa".
 7. "Aaj ghar ki chhat, kal kisaan ka khet." (Potential line).
-8. Footer: Open-Meteo attribution · "Banao Express ke liye 72 ghante mein banaya" · GitHub link.
+8. Footer: Open-Meteo attribution · privacy line (Banao/GitHub line removed on request, 20 Dec).
 
 ## 9b. Science page (`#science`) — "Yeh kaise kaam karta hai?"
 - Plain-language ET0 / VPD / wind / fog / rain rules + fabric constants table.
