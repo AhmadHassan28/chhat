@@ -36,3 +36,9 @@
 - [ ] Rooftop test: if done, fill `actual` in `src/data/rooftop-tests.json` → push (the table switches from "test plan" to results by itself). If not done, it stays an honest "test plan" with estimates only.
 - [ ] Open the link once in incognito right before submitting
 - [ ] Submit on the Banao dashboard + post the vlog clip
+
+## Form ke liye tayyar cheezein
+
+- Copy-paste text: [docs/submission/FORM.md](docs/submission/FORM.md)
+- Screenshot 1600×1000: `docs/submission/chhat-screenshot-1600x1000.png`
+- Demo video (1:41, 1080p): `docs/submission/chhat-demo.mp4`
