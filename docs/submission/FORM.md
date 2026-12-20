@@ -12,7 +12,7 @@ Pakistan's first laundry forecast: when to hang the washing, when to bring it in
 (Roman Urdu option: Mausam nahi, ghar ke faisle — kapre kab daalo, kab utaaro, razai kab dhoop mein, smog mein khidki kab kholo; har subah, tumhare shehar ke liye.)
 
 ## Screenshot
-`docs/submission/chhat-screenshot-1600x1000.png` (1600 × 1000, phone screens on a plain background, main screen at the top)
+`docs/submission/chhat-screenshot-plain-1600x1000.jpg` (1600 × 1000, three phone screens on a plain background, main screens at the top). Alternative with text: `chhat-screenshot-1600x1000.png`.
 
 ## Demo video (optional)
 `docs/submission/chhat-demo.mp4` → upload to YouTube as **Unlisted** (or Loom), paste the link here.
